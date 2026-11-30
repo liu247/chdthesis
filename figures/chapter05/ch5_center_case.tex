@@ -1,0 +1,30 @@
+% Real RC2 development panel, scene 100 / q1. Original six-cell order:
+% GT, frozen, global / pooled, paired (real), shuffled; 504 x 336 px per image.
+\begin{figure}[htbp]
+  \centering
+  \begingroup
+  \fontsize{9.5bp}{12bp}\selectfont
+  \def\chfivepanel{chapter05/waymo_scene100_q1_rc2.png}
+  \def\chfivefull#1{%
+    \begin{tikzpicture}
+      \node[anchor=south west,inner sep=0pt] (im) at (0,0)
+        {\includegraphics[viewport=#1,clip,width=.321\linewidth]{\chfivepanel}};
+      \begin{scope}[x={(im.south east)},y={(im.north west)}]
+        \draw[orange!90!black,line width=.55pt] (.0496,.1101) rectangle (.4067,.4821);
+      \end{scope}
+    \end{tikzpicture}}
+  \makebox[.321\linewidth]{真实查询图像}\hfill
+  \makebox[.321\linewidth]{冻结骨干}\hfill
+  \makebox[.321\linewidth]{配对证据中心修正}\par
+  \smallskip
+  \chfivefull{0 361 504 697}\hfill
+  \chfivefull{504 361 1008 697}\hfill
+  \chfivefull{504 0 1008 336}\par
+  \smallskip
+  \includegraphics[viewport=25 398 205 523,clip,width=.321\linewidth]{\chfivepanel}\hfill
+  \includegraphics[viewport=529 398 709 523,clip,width=.321\linewidth]{\chfivepanel}\hfill
+  \includegraphics[viewport=529 37 709 162,clip,width=.321\linewidth]{\chfivepanel}\par
+  \endgroup
+  \caption{开发场景 100 中查询帧 1 的渲染结果与框选区域放大图}
+  \label{fig:ch5-center-case}
+\end{figure}

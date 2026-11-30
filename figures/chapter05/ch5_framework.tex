@@ -1,0 +1,53 @@
+% Source: ICASSP TRACE manuscript, renderer-derived response evidence and observation graph.
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{.96\linewidth}{!}{%
+  \begin{tikzpicture}[
+    x=1cm,y=1cm,font=\fontsize{9.6}{12}\selectfont,
+    title/.style={anchor=west,font=\fontsize{10.5}{13}\selectfont\bfseries},
+    cell/.style={draw=black!44,fill=white,rounded corners=2pt,
+      align=center,text width=2.8cm,minimum height=.83cm,inner sep=2pt},
+    smalltext/.style={font=\fontsize{8.8}{11}\selectfont,align=center},
+    flow/.style={-{Stealth[length=4pt]},line width=.6pt,draw=black!72},
+    supervision/.style={flow,densely dashed},
+    obs/.style={circle,draw=blue!56!black,fill=blue!17,minimum size=.26cm,inner sep=0pt},
+    gauss/.style={circle,draw=orange!65!black,fill=orange!37,minimum size=.26cm,inner sep=0pt},
+    link/.style={draw=black!58,line width=.55pt}]
+    \filldraw[fill=black!2,draw=black!32,rounded corners=3pt] (0,5.64) rectangle (16,7.37);
+    \filldraw[fill=blue!4,draw=blue!36!black,rounded corners=3pt] (0,2.71) rectangle (16,5.31);
+    \filldraw[fill=orange!4,draw=orange!52!black,rounded corners=3pt] (0,.08) rectangle (16,2.38);
+    \node[title] at (.22,7.08) {源观测与初始场景};
+    \node[title] at (.22,5.01) {观测证据图构建与响应聚合};
+    \node[title] at (3.64,2.09) {高斯中心修正与查询帧渲染};
+    \node[cell] (src) at (2,6.28) {源帧序列};
+    \node[cell] (base) at (6,6.28) {冻结前馈骨干\\StreetForward};
+    \node[cell] (prims) at (10,6.28) {初始四维高斯\\相机与运动参数};
+    \node[cell] (render) at (14,6.28) {源视图渲染};
+    \draw[flow] (src)--(base); \draw[flow] (base)--(prims); \draw[flow] (prims)--(render);
+    \node[cell] (res) at (14,3.88) {源帧渲染残差\\颜色及方向梯度};
+    \node[cell] (grad) at (10,3.88) {局部位移求导\\按高斯归一化};
+    \node[cell] (route) at (2,3.88) {共享证据路由器\\按来源与类型加权};
+    \draw[flow] (render.south)--(res.north); \draw[flow] (res.west)--(grad.east);
+    \node[smalltext] at (6,4.69) {观测与高斯的二分图};
+    \foreach \i/\y in {1/4.23,2/3.88,3/3.53} {
+      \node[obs] (s\i) at (5.32,\y) {}; \node[gauss] (g\i) at (6.68,\y) {};
+    }
+    \foreach \a/\b in {1/1,1/2,2/1,2/3,3/2,3/3}
+      \draw[link] (s\a)--(g\b);
+    \node[smalltext] at (5.32,3.11) {源观测};
+    \node[smalltext] at (6.68,3.11) {高斯基元};
+    \draw[flow] (grad.west)--(7.28,3.88);
+    \draw[flow] (4.76,3.88)--(route.east);
+    \node[cell] (local) at (2,1.35) {分类型汇总响应\\限制局部位移幅值};
+    \node[cell] (upd) at (6,1.35) {映射至三维坐标\\更新高斯中心};
+    \node[cell] (qry) at (10,1.35) {查询时刻与相机\\图像渲染};
+    \node[cell,draw=black!45,densely dashed] (loss) at (14,1.35) {查询图像监督\\颜色与梯度损失};
+    \draw[flow] (route.south)--(local.north); \draw[flow] (local)--(upd); \draw[flow] (upd)--(qry);
+    \draw[supervision] (qry)--(loss);
+    \draw[supervision] (11.21,.46)--(11.95,.46);
+    \node[anchor=west,smalltext] at (12,.46) {仅用于训练};
+  \end{tikzpicture}%
+  }
+  \caption{基于观测证据图的四维高斯中心修正框架}
+  \label{fig:ch5-framework}
+\end{figure}
