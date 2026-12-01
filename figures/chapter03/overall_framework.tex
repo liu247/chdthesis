@@ -1,0 +1,45 @@
+% Chinese framework diagram for the graph-evidence and language-model chapter.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9.5}{12}\selectfont,
+  block/.style={draw=black!55,line width=.5pt,rounded corners=2pt,
+    minimum height=.72cm,inner xsep=4pt,inner ysep=3pt,align=center},
+  input/.style={block,fill=black!3},
+  graphblock/.style={block,fill=blue!8},
+  evidence/.style={block,fill=teal!10},
+  reference/.style={block,draw=brown!55!black,fill=orange!6},
+  patharrow/.style={-{Stealth[length=4pt,width=3pt]},draw=black!75,line width=.65pt},
+  trainarrow/.style={patharrow,dashed,draw=brown!75!black}]
+
+  \node[input,text width=2.15cm] (facts) at (1.25,0) {交通事故子图};
+  \node[graphblock,text width=2.55cm] (roles) at (4.60,0) {头实体、关系、\\尾实体编码};
+  \node[input,text width=2.15cm] (prompt) at (1.25,-1.25) {问题与选项};
+  \node[graphblock,text width=2.55cm] (condition) at (4.60,-1.25) {问题条件编码};
+  \node[graphblock,text width=2.65cm] (flow) at (8.42,-.625) {条件可逆\\特征分解};
+  \node[input,text width=2.35cm] (res) at (12.70,0) {剩余分量};
+  \node[evidence,text width=2.35cm] (ev) at (12.70,-1.15) {证据分量};
+  \draw[patharrow] (facts)--(roles);
+  \draw[patharrow] (prompt)--(condition);
+  \draw[patharrow] (roles.east)--(flow.north west);
+  \draw[patharrow] (condition.east)--(flow.south west);
+  \draw[patharrow] (flow.north east)--(res.west);
+  \draw[patharrow] (flow.south east)--(ev.west);
+
+  \node[evidence,text width=2.35cm] (compress) at (12.70,-2.60) {事实注意力压缩};
+  \node[evidence,text width=2.50cm] (prefix) at (8.65,-2.60) {输入适配与\\连续知识前缀};
+  \node[graphblock,text width=2.55cm] (llm) at (4.60,-2.60) {语言模型\\问题与选项后缀};
+  \node[input,text width=2.15cm] (answer) at (1.25,-2.60) {选项评分与\\答案预测};
+  \draw[patharrow] (ev)--(compress);
+  \draw[patharrow] (compress)--(prefix);
+  \draw[patharrow] (prefix)--(llm);
+  \draw[patharrow] (llm)--(answer);
+
+  \draw[draw=brown!45,dashed,rounded corners=3pt] (0,-5.30) rectangle (14.05,-3.62);
+  \node[anchor=north west,inner sep=0pt,font=\fontsize{9}{11}\selectfont\bfseries] at (.16,-3.77) {训练参照};
+  \node[reference,text width=3.12cm] (align) at (4.60,-4.53) {公共后缀状态对齐\\角色编辑差分对齐};
+  \node[reference,text width=2.50cm] (refllm) at (8.65,-4.53) {同一语言模型\\冻结文本参照};
+  \node[reference,text width=2.35cm] (reftext) at (12.70,-4.53) {原始事实文本\\头尾互换文本};
+  \draw[trainarrow] (reftext)--(refllm);
+  \draw[trainarrow] (refllm)--(align);
+  \draw[trainarrow] (llm.south)--node[midway,right,fill=white,inner sep=2pt,font=\fontsize{8}{10}\selectfont] {编辑前后的隐状态} (align.north);
+\end{tikzpicture}%
+}

@@ -1,0 +1,25 @@
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  every node/.style={font=\small,align=center},
+  coltitle/.style={font=\small\bfseries},
+  pane/.style={rounded corners=2pt,line width=.55pt},
+  flow/.style={-{Stealth[length=4pt]},line width=.6pt,draw=black!62}
+]
+\node[draw=black!55,rounded corners=2pt,fill=black!3,minimum width=14.5cm,minimum height=.82cm]
+ (query) at (7.5,3.6) {场景：车辆经过路口\qquad 问题：这起事故可能由什么引起？};
+\draw[pane,draw=black!50,fill=black!2] (.25,.15) rectangle (4.83,2.70);
+\draw[pane,draw=black!50,fill=black!2] (5.21,.15) rectangle (9.79,2.70);
+\draw[pane,draw=teal!65!black,fill=teal!5] (10.17,.15) rectangle (14.75,2.70);
+\foreach \x in {2.54,7.50,12.46}{\draw[flow] (\x,3.19)--(\x,2.72);}
+\node[coltitle] at (2.54,2.28) {仅依据问题};
+\node[coltitle] at (7.50,2.28) {仅依据场景};
+\node[coltitle] at (12.46,2.28) {联合问题与场景};
+\node at (2.54,1.52) {交警可依法扣留\\事故涉及的车辆};
+\node at (7.50,1.52) {在不允许超车的路口，\\后车不得超车};
+\node at (12.46,1.52) {机动车经过路口时\\应当遵守交通信号};
+\node[font=\footnotesize] at (2.54,.58) {对应事故后的处置};
+\node[font=\footnotesize] at (7.50,.58) {对应路口的一种行驶行为};
+\node[font=\footnotesize,text=teal!65!black] at (12.46,.58) {对应碰撞前可查验的通行条件};
+\end{tikzpicture}%
+}
