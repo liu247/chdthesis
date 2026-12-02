@@ -1,0 +1,79 @@
+\begin{figure}[!htbp]
+  \centering
+  \begingroup
+  \definecolor{dynink}{HTML}{364959}
+  \definecolor{dynvehicle}{HTML}{A45F32}
+  \definecolor{dyncurb}{HTML}{35766E}
+  \newcommand{\choneview}[3]{%
+    \begin{scope}[shift={(#1,0)}]
+      \begin{scope}
+        \clip (0,0.91) rectangle (2.2,2.47);
+        \fill[dynink!4] (0,0.91) rectangle (2.2,2.47);
+        \fill[dynink!12] (0,0.91) -- (0,1.13) -- (1.00,2.02)
+          -- (1.23,2.02) -- (2.2,1.19) -- (2.2,0.91) -- cycle;
+        \draw[dynink!60, line width=0.45pt] (-0.16,0.99) -- (1.00,2.02);
+        \draw[dyncurb, line width=0.8pt] (2.42,0.99) -- (1.23,2.02);
+        \draw[white, line width=1pt, dash pattern=on 2.5pt off 1.7pt]
+          (0.87,0.83) -- (1.11,2.00);
+        \begin{scope}[shift={(#2,1.42)}]
+          \filldraw[draw=dynvehicle, fill=dynvehicle!27, line width=0.65pt]
+            (-0.37,0) -- (-0.37,0.14) -- (-0.26,0.17) -- (-0.17,0.29)
+            -- (0.15,0.29) -- (0.28,0.16) -- (0.36,0.13)
+            -- (0.36,0) -- cycle;
+          \draw[dynvehicle, line width=0.4pt] (-0.23,0.16) -- (0.23,0.16);
+          \fill[dynvehicle] (-0.22,0.01) circle (0.054);
+          \fill[dynvehicle] (0.23,0.01) circle (0.054);
+        \end{scope}
+      \end{scope}
+      \draw[dynink, line width=0.55pt, #3] (0,0.91) rectangle (2.2,2.47);
+    \end{scope}%
+  }
+  \resizebox{0.98\linewidth}{!}{%
+    \begin{tikzpicture}[
+      x=1cm, y=1cm, font=\footnotesize,
+      every node/.style={align=center, inner sep=1pt, outer sep=0pt},
+      ray/.style={draw=dynink, line width=0.7pt},
+      obscured/.style={draw=dynink!70, line width=0.65pt, densely dashed},
+      foreground/.style={draw=dynvehicle, fill=dynvehicle!26, line width=0.8pt},
+      background/.style={draw=dyncurb, fill=dyncurb!19, line width=0.8pt}
+    ]
+      \choneview{0}{1.75}{solid}
+      \choneview{2.52}{1.10}{densely dashed}
+      \choneview{5.04}{0.57}{solid}
+      \draw[dynink, -{Stealth[length=1.7mm]}, line width=0.5pt]
+        (0.18,0.62) -- (7.15,0.62);
+      \foreach \atx in {1.10,6.14}{
+        \fill[dynink] (\atx,0.62) circle (1.65pt);
+      }
+      \draw[dynink, fill=white, line width=0.65pt] (3.62,0.62) circle (1.85pt);
+      \node at (1.10,0.29) {源帧 \(t_0\)};
+      \node at (3.62,0.29) {查询时刻 \(t_1\)};
+      \node at (6.14,0.29) {源帧 \(t_2\)};
+      \node at (3.62,-0.21) {（a）单相机序列的时间插值};
+
+      \draw[dynink!28, line width=0.45pt] (7.64,0.02) -- (7.64,2.62);
+      \begin{scope}[shift={(7.93,0)}]
+        \node at (0.88,2.48) {相机};
+        \node[text=dynvehicle!85!black] at (2.99,2.48) {车身基元};
+        \node[text=dyncurb!85!black] at (5.12,2.48) {路缘基元};
+        \node[anchor=west] at (0.00,1.93) {\(t_0\)};
+        \node[anchor=west] at (0.00,0.66) {\(t_2\)};
+        \draw[ray] (0.88,1.93) -- (2.99,1.93);
+        \draw[obscured] (2.99,1.93) -- (5.12,1.93);
+        \draw[ray] (0.88,0.66) -- (5.12,0.66);
+        \foreach \aty in {1.93,0.66}{
+          \fill[dynink] (0.88,\aty) circle (1.85pt);
+          \draw[background] (5.12,\aty) ellipse (0.36 and 0.18);
+        }
+        \draw[foreground] (2.99,1.93) ellipse (0.32 and 0.23);
+        \draw[foreground] (2.99,1.10) ellipse (0.32 and 0.22);
+        \node at (4.73,1.54) {路缘被遮挡};
+        \node at (4.73,0.27) {路缘可见};
+        \node at (2.96,-0.21) {（b）前后景基元的射线遮挡};
+      \end{scope}
+    \end{tikzpicture}%
+  }
+  \endgroup
+  \caption[单相机时间插值与前后景遮挡示意]{单相机时间插值与前后景遮挡示意。左图以实线框表示已知源帧，虚线框表示待重建画面。右图的虚线表示射线受前景遮挡的区段。}
+  \label{fig:ch1-dynamic}
+\end{figure}

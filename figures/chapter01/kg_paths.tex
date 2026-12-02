@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{.95\linewidth}{!}{%
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+      n/.style={draw=black!55,rounded corners=1.5pt,inner xsep=5pt,
+                minimum height=.67cm,minimum width=2.05cm,align=center},
+      edge/.style={-{Stealth[length=2mm]},line width=.7pt,draw=black!67},
+      rel/.style={midway,fill=white,inner sep=1.6pt,font=\footnotesize},
+      tag/.style={font=\footnotesize,text=black!75,align=center}]
+      \node[n,fill=blue!6] (road) at (0,0) {I-95};
+      \node[n] (a) at (3.5,.98) {A-5691424};
+      \node[n] (b) at (3.5,-.98) {A-5396309};
+      \node[n] (ba) at (7.7,.98) {局部阻断事件甲};
+      \node[n] (bb) at (7.7,-.98) {局部阻断事件乙};
+      \node[n] (la) at (11.65,.98) {左车道};
+      \node[n,fill=blue!9,draw=blue!55!black] (lb) at (11.65,-.98) {右路肩};
+      \draw[edge] (a.west)--node[rel,sloped]{道路}(road.north east);
+      \draw[edge] (b.west)--node[rel,sloped]{道路}(road.south east);
+      \draw[edge] (a)--node[rel]{包含事件}(ba);
+      \draw[edge] (b)--node[rel]{包含事件}(bb);
+      \draw[edge] (ba)--node[rel]{受影响部位}(la);
+      \draw[edge] (bb)--node[rel]{受影响部位}(lb);
+      \node[tag,above=2pt of a] {题目给定的事故};
+      \node[tag,below=2pt of b] {同街道的另一事故};
+      \node[tag,below=2pt of lb] {关联查询的答案};
+    \end{tikzpicture}}
+  \caption{同街道事故的有向事故事实及关联查询示例}
+  \label{fig:ch1-kgqa}
+\end{figure}

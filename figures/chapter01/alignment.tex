@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{.97\linewidth}{!}{%
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+      cell/.style={rounded corners=1.5pt,draw=black!60,fill=white,minimum width=2.85cm,minimum height=.78cm,align=center},
+      arrow/.style={-{Stealth[length=1.8mm]},draw=black!70,line width=.65pt},
+      lab/.style={font=\small\bfseries,anchor=east,align=right}]
+      \foreach \y in {0,-1.3,-2.6}{
+        \draw[draw=black!15,line width=.4pt] (-.05,\y-.63)--(13.05,\y-.63);}
+      \node[lab] at (2.17,0) {文本序列化};
+      \node[cell] (s1) at (4.08,0) {节点及有向边};
+      \node[cell] (s2) at (7.8,0) {事实文本序列};
+      \node[cell,fill=blue!5] (s3) at (11.52,0) {语言模型输入层};
+      \node[lab] at (2.17,-1.3) {隐层交互};
+      \node[cell] (h1) at (4.08,-1.3) {图节点表示};
+      \node[cell,fill=blue!5] (h2) at (7.8,-1.3) {图与文本交互};
+      \node[cell] (h3) at (11.52,-1.3) {文本隐状态};
+      \node[lab] at (2.17,-2.6) {连续图提示};
+      \node[cell] (p1) at (4.08,-2.6) {问题相关子图};
+      \node[cell] (p2) at (7.8,-2.6) {图编码及压缩};
+      \node[cell,fill=blue!5] (p3) at (11.52,-2.6) {语言模型输入层};
+      \draw[arrow] (s1)--(s2);\draw[arrow] (s2)--(s3);
+      \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]},draw=black!70] (h1)--(h2);
+      \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]},draw=black!70] (h2)--(h3);
+      \draw[arrow] (p1)--(p2);\draw[arrow] (p2)--(p3);
+    \end{tikzpicture}}
+  \caption{结构化知识接入语言模型的三种方式}
+  \label{fig:ch1-alignment}
+\end{figure}

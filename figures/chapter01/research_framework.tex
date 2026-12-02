@@ -1,0 +1,153 @@
+% !TeX root = ../../main.tex
+\begin{figure}[p]
+  \centering
+  \begingroup
+  \definecolor{frameblue}{HTML}{2E5088}
+  \definecolor{frameline}{HTML}{354B69}
+  \definecolor{framegold}{HTML}{FFE29A}
+  \definecolor{framegreen}{HTML}{E3EFD9}
+  \definecolor{framewheat}{HTML}{FCEECB}
+  \definecolor{framepeach}{HTML}{F7DFD4}
+  \definecolor{framelilac}{HTML}{E6E0F1}
+  \definecolor{framemint}{HTML}{D9F1EC}
+
+  % All coordinates are in cm. The two blue rails align across the five rows.
+  \newcommand{\fwright}[1]{%
+    \begin{scope}[shift={(14.36,#1)}]
+      \path[fill=frameblue,draw=frameline,line width=.65pt]
+        (0,-.115)--(.27,-.115)--(.27,-.245)--(.55,0)--
+        (.27,.245)--(.27,.115)--(0,.115)--cycle;
+    \end{scope}}
+  \newcommand{\fwdown}[2]{%
+    \begin{scope}[shift={(#1,#2)}]
+      \path[fill=black!15,draw=frameline,line width=.6pt]
+        (-.11,0)--(.11,0)--(.11,-.13)--(.25,-.13)--
+        (0,-.32)--(-.25,-.13)--(-.11,-.13)--cycle;
+    \end{scope}}
+  \newcommand{\fwmodule}[5]{%
+    % Study number, heading tint, problem, chapter title, and joint objective.
+    \draw[box,fill=black!3] (0,0) rectangle (1.15,-1.08);
+    \node[issue] at (.575,-.54) {问题\\#1};
+    \draw[box,fill=frameblue] (0,-1.08) rectangle (1.15,-4.46);
+    \node[rail] at (.575,-2.77) {#3};
+    \draw[box,fill=#2] (1.23,0) rectangle (14.30,-.64);
+    \node[chaptertitle] at (7.765,-.32) {#4};
+    \draw[box] (1.23,-3.85) rectangle (14.30,-4.46);
+    \node[objective] at (7.765,-4.155) {#5};
+    \fwdown{4.45}{-3.46}
+    \fwdown{11.08}{-3.46}
+    \fwright{-2.23}
+    \draw[box,fill=frameblue] (15.04,0) rectangle (15.98,-4.46);
+    \node[rail] at (15.51,-2.23) {研\\究\\内\\容\\#1};}
+  \newcommand{\fwmethod}[6]{%
+    % Column origin, heading, two operations, their relation, and local outcome.
+    \begin{scope}[shift={(#1,0)}]
+      \draw[box] (0,-.72) rectangle (6.45,-2.73);
+      \draw[box] (0,-.72) rectangle (6.45,-1.36);
+      \node[coltitle] at (3.225,-1.04) {#2};
+      \draw[box] (.13,-1.51) rectangle (2.93,-2.59);
+      \draw[box] (3.52,-1.51) rectangle (6.32,-2.59);
+      \node[operation] at (1.53,-2.05) {#3};
+      \node[operation] at (4.92,-2.05) {#4};
+      #5
+      \draw[box] (0,-2.79) rectangle (6.45,-3.40);
+      \node[localresult] at (3.225,-3.095) {#6};
+    \end{scope}}
+  \newcommand{\fwthen}{\draw[-{Stealth[length=1.55mm,width=1.14mm]},draw=frameline,line width=.65pt] (2.93,-2.05)--(3.51,-2.05);}
+  \newcommand{\fwtogether}{\node[text=frameline,font=\small] at (3.225,-2.05) {$+$};}
+  \newcommand{\fwoverview}[6]{%
+    \begin{scope}[shift={(#1,0)}]
+      \draw[box,fill=framegreen] (0,0) rectangle (6.45,-.64);
+      \node[coltitle] at (3.225,-.32) {#2};
+      \draw[box] (0,-.70) rectangle (6.45,-2.64);
+      \foreach \offset/\content in {0/{#3},1.58/{#4},3.16/{#5},4.74/{#6}}{
+        \begin{scope}[shift={(\offset,0)}]
+          \draw[box] (.13,-.96) rectangle (1.57,-2.38);
+          \node[overtext] at (.85,-1.67) {\content};
+        \end{scope}}
+    \end{scope}}
+  \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[x=1cm,y=1cm,
+        every node/.style={inner sep=0pt,outer sep=0pt,align=center},
+        box/.style={draw=frameline,line width=.63pt},
+        rail/.style={font=\fontsize{10bp}{13bp}\selectfont\bfseries,text=framegold},
+        issue/.style={font=\fontsize{10bp}{12bp}\selectfont\bfseries,text=frameblue},
+        chaptertitle/.style={font=\fontsize{10.5bp}{13bp}\selectfont\bfseries},
+        coltitle/.style={font=\fontsize{9.5bp}{12bp}\selectfont\bfseries},
+        operation/.style={font=\fontsize{9.15bp}{12bp}\selectfont},
+        overtext/.style={font=\fontsize{9bp}{12bp}\selectfont},
+        localresult/.style={font=\fontsize{9.05bp}{11bp}\selectfont},
+        objective/.style={font=\fontsize{9.65bp}{12bp}\selectfont},
+        bridge/.style={text=frameline,font=\fontsize{8.5bp}{10.5bp}\selectfont}]
+      % Preliminary analysis, pairing the four research areas with their gaps.
+      \draw[box,fill=frameblue] (0,0) rectangle (1.15,-2.64);
+      \node[rail] at (.575,-1.32) {现状\\分析};
+      \fwoverview{1.23}{国内外相关研究现状}
+        {知识图谱\\问答}{多模态\\对齐融合}{交通视频\\问答}{动态场景\\重建}
+      \fwoverview{7.85}{当前研究存在的不足}
+        {支持路径\\易遗漏}{关系语义\\易混淆}{规则条件\\难判别}{观测误差\\难归属}
+      \fwright{-1.32}
+      \draw[box,fill=frameblue] (15.04,0) rectangle (15.98,-2.64);
+      \node[rail] at (15.51,-1.32) {前\\期\\工\\作};
+
+      \fwdown{7.765}{-2.68}
+      \node[bridge,anchor=west] at (8.18,-2.86) {交通信息认知};
+      \begin{scope}[shift={(0,-3.15)}]
+        \fwmodule{一}{framewheat}{跨事故\\支持\\路径\\易遗漏}
+          {基于自适应知识图增强的交通事故知识问答方法}
+          {沿跨事故关联检索支持事实，预测问题所指的答案实体}
+        \fwmethod{1.23}{交通事故知识图谱构建}
+          {结构化字段映射\\描述文本抽取}{实体消歧\\事实三元组构建}{\fwthen}
+          {以共享道路等实体连接不同事故记录}
+        \fwmethod{7.85}{自适应检索与答案预测}
+          {实体定位\\逐跳更新查询}{图卷积传播\\Mamba 选择性过滤}{\fwthen}
+          {形成问题相关图并对候选实体排序}
+      \end{scope}
+
+      \fwdown{7.765}{-7.69}
+      \node[bridge,anchor=west] at (8.18,-7.87) {共享事故知识图谱};
+      \begin{scope}[shift={(0,-8.20)}]
+        \fwmodule{二}{framepeach}{压缩后\\关系\\易混淆}
+          {基于异构语义表征增强与去噪的交通知识问答方法}
+          {保留事故事实的归属与关系方向，根据选项标签概率判别答案}
+        \fwmethod{1.23}{问题条件下的事实表征与压缩}
+          {事实角色编码\\可逆特征分解}{事实注意力\\相关证据压缩}{\fwthen}
+          {从候选子图提取定长知识前缀}
+        \fwmethod{7.85}{图知识与文本的关系语义对齐}
+          {相同事实文本\\隐状态对齐}{头尾角色交换\\响应变化对齐}{\fwtogether}
+          {约束知识前缀对关系角色的表达}
+      \end{scope}
+
+      \node[bridge] at (7.765,-12.96) {从事故记录查询扩展到交通视频问答};
+      \begin{scope}[shift={(0,-13.26)}]
+        \fwmodule{三}{framelilac}{规则\\条件\\难判别}
+          {基于法规知识图谱增强的交通视频问答方法}
+          {结合交通规则与视频观测，判别符合现场条件的候选答案}
+        \fwmethod{1.23}{法规知识构建与双路检索}
+          {保留适用条件\\构建法规三元组}{问题与场景描述\\双路检索规则}{\fwthen}
+          {筛选与所问行为及现场条件相符的规则}
+        \fwmethod{7.85}{问题引导的视频融合与答案匹配}
+          {视频外观与运动\\特征融合}{粗细粒度\\对比学习}{\fwthen}
+          {区分同一场景中表述相近的候选答案}
+      \end{scope}
+
+      \draw[draw=frameline!55,line width=.38pt] (1.23,-18.05)--(6.38,-18.05);
+      \node[bridge] at (7.765,-18.05) {交通场景生成};
+      \draw[draw=frameline!55,line width=.38pt] (9.15,-18.05)--(14.30,-18.05);
+      \begin{scope}[shift={(0,-18.40)}]
+        \fwmodule{四}{framemint}{观测\\误差\\归属\\不明确}
+          {基于观测证据图的四维交通场景重建方法}
+          {利用源帧观测校正高斯基元，重建相邻观测时刻之间的交通场景}
+        \fwmethod{1.23}{观测证据图引导的高斯中心修正}
+          {源帧颜色与差分\\误差的位置响应}{跨帧响应加权\\修正高斯中心}{\fwthen}
+          {按观测来源修正动静基元的位置}
+        \fwmethod{7.85}{静态表面不透明度修正}
+          {静态基元筛选\\跨帧可见性判断}{颜色与带通响应\\修正不透明度}{\fwthen}
+          {在固定几何下调整静态表面的合成权重}
+      \end{scope}
+    \end{tikzpicture}%
+  }
+  \endgroup
+  \caption{研究内容整体框架图}
+  \label{fig:ch1-framework}
+\end{figure}

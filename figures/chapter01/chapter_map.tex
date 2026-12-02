@@ -1,0 +1,29 @@
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{.88\linewidth}{!}{%
+    \begin{tikzpicture}[x=1cm,y=.78cm,font=\small,
+      every node/.style={align=center},
+      chapterbox/.style={fill=black!8,draw=black!65,rounded corners=1pt,minimum width=6.0cm,minimum height=.74cm},
+      panel/.style={draw=black!50,rounded corners=1.5pt,line width=.5pt},
+      lane/.style={draw=black!65,-{Stealth[length=1.7mm]},line width=.62pt}]
+      \node[chapterbox] (top) at (6,0) {\textbf{第一章}\quad 绪论};
+      \draw[panel,fill=blue!2] (0,-1.4) rectangle (7.13,-5);
+      \draw[panel,fill=green!2] (8.04,-1.4) rectangle (12,-5);
+      \node[font=\bfseries] at (3.56,-1.87) {交通信息认知};
+      \node[font=\bfseries] at (10.02,-1.87) {交通场景生成};
+      \draw[draw=black!32] (.28,-2.22)--(6.85,-2.22);
+      \draw[draw=black!32] (8.32,-2.22)--(11.72,-2.22);
+      \node[anchor=west] at (.35,-2.72) {第二章\quad 自适应知识图增强的事故问答};
+      \node[anchor=west] at (.35,-3.59) {第三章\quad 异构语义表征增强的知识问答};
+      \node[anchor=west] at (.35,-4.46) {第四章\quad 法规知识图谱增强的视频问答};
+      \node at (10.02,-3.53) {第五章\\[4pt]观测证据图驱动的\\四维交通场景重建};
+      \node[chapterbox] (last) at (6,-6.4) {\textbf{第六章}\quad 总结与展望};
+      \draw[draw=black!65] (top.south)--(6,-.92);
+      \draw[lane] (6,-.92)-|(3.56,-1.4);
+      \draw[lane] (6,-.92)-|(10.02,-1.4);
+      \draw[draw=black!65] (3.56,-5)--(3.56,-5.65)--(10.02,-5.65)--(10.02,-5);
+      \draw[lane] (6,-5.65)--(last.north);
+    \end{tikzpicture}}
+  \caption{论文章节安排图}
+  \label{fig:ch1-chapters}
+\end{figure}

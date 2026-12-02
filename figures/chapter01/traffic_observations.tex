@@ -1,0 +1,32 @@
+\begin{figure}[!htbp]
+  \centering
+  \begingroup
+  \setlength{\tabcolsep}{0pt}
+  \footnotesize
+  \begin{tabular}{@{}p{.305\linewidth}@{\hspace{.026\linewidth}}p{.305\linewidth}@{\hspace{.026\linewidth}}p{.305\linewidth}@{}}
+    \multicolumn{1}{c}{\textbf{事故记录}} &
+    \multicolumn{1}{c}{\textbf{交通事件视频}} &
+    \multicolumn{1}{c}{\textbf{车载时序观测}} \\[4pt]
+    \begin{minipage}[c][2.55cm][c]{\linewidth}
+      \centering
+      \fboxsep=4pt
+      \fbox{\begin{tabular}{@{}ll@{}}事故 & A-5691424\\道路 & I-95\\受影响部位 & 左车道\end{tabular}}
+    \end{minipage} &
+    \begin{minipage}[c][2.55cm][c]{\linewidth}\centering
+      \includegraphics[width=\linewidth,height=2.5cm,keepaspectratio]{chapter04/41312_2.jpg}
+    \end{minipage} &
+    \begin{minipage}[c][2.55cm][c]{\linewidth}\centering
+      \includegraphics[width=\linewidth,height=2.5cm,keepaspectratio]{chapter05/icassp/03_source_observation.png}
+    \end{minipage} \\[2pt]
+    \multicolumn{1}{c}{US-Accidents 事实摘录} &
+    \multicolumn{1}{c}{SUTD-TrafficQA 片段} &
+    \multicolumn{1}{c}{Waymo 单相机图像} \\[5pt]
+    \midrule
+    \rule{0pt}{13pt}通过同一道路追踪其他事故，查找各自受影响的部位。 &
+    从连续画面辨认涉事车辆，结合所问行为判断候选答案。 &
+    由同一相机在多个时刻的观测恢复中间时刻的道路场景。
+  \end{tabular}
+  \endgroup
+  \caption{交通事故记录、交通事件视频和车载时序观测的任务实例}
+  \label{fig:ch1-observations}
+\end{figure}
