@@ -30,12 +30,14 @@
   }
   \resizebox{0.98\linewidth}{!}{%
     \begin{tikzpicture}[
-      x=1cm, y=1cm, font=\footnotesize,
+      x=1cm, y=1cm, font=\small,
       every node/.style={align=center, inner sep=1pt, outer sep=0pt},
       ray/.style={draw=dynink, line width=0.7pt},
       obscured/.style={draw=dynink!70, line width=0.65pt, densely dashed},
       foreground/.style={draw=dynvehicle, fill=dynvehicle!26, line width=0.8pt},
-      background/.style={draw=dyncurb, fill=dyncurb!19, line width=0.8pt}
+      background/.style={draw=dyncurb, fill=dyncurb!19, line width=0.8pt},
+      graphnode/.style={rectangle, rounded corners=1pt, minimum height=.49cm,
+        minimum width=1.62cm, inner sep=1pt, line width=.55pt, font=\footnotesize}
     ]
       \choneview{0}{1.75}{solid}
       \choneview{2.52}{1.10}{densely dashed}
@@ -71,9 +73,20 @@
         \node at (4.73,0.27) {路缘可见};
         \node at (2.96,-0.21) {（b）前后景基元的射线遮挡};
       \end{scope}
+      \draw[dynink!28, line width=0.45pt] (13.65,0.02) -- (13.65,2.62);
+      \begin{scope}[shift={(13.88,0)}]
+        \node[graphnode,draw=dynink,fill=dynink!7] (frameleft) at (0.82,1.93) {源帧 \(t_0\)};
+        \node[graphnode,draw=dynink,fill=dynink!7] (frameright) at (0.82,0.66) {源帧 \(t_2\)};
+        \node[graphnode,foreground] (vehicle) at (3.18,1.93) {车身基元};
+        \node[graphnode,background] (curb) at (3.18,0.66) {路缘基元};
+        \draw[ray,-{Stealth[length=1.5mm,width=1.05mm]}] (frameleft) -- (vehicle);
+        \draw[ray,-{Stealth[length=1.5mm,width=1.05mm]}] (frameright) -- (curb);
+        \node[text=dynink,font=\footnotesize] at (2.00,0.21) {示例边};
+        \node at (2.00,-0.21) {（c）观测与高斯基元关联};
+      \end{scope}
     \end{tikzpicture}%
   }
   \endgroup
-  \caption[单相机时间插值与前后景遮挡示意]{单相机时间插值与前后景遮挡示意。左图以实线框表示已知源帧，虚线框表示待重建画面。右图的虚线表示射线受前景遮挡的区段。}
+  \caption{单相机时间插值与观测—基元图示意}
   \label{fig:ch1-dynamic}
 \end{figure}
