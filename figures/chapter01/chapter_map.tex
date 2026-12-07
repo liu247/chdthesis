@@ -12,23 +12,26 @@
         font=\songti\fontsize{10bp}{13bp}\selectfont},
       flow/.style={draw=black,line width=.65pt,-{Stealth[length=1.6mm,width=1.12mm]}}]
     \node[chapter] (chapter1) at (7.55,0)    {第一章\quad 绪论};
-    \node[chapter] (chapter2) at (7.55,1.29) {第二章\quad 基于自适应知识图增强的交通事故知识问答方法};
-    \node[chapter] (chapter3) at (7.55,2.58) {第三章\quad 基于异构语义表征增强与去噪的交通知识问答方法};
-    \node[chapter] (chapter4) at (7.55,3.87) {第四章\quad 基于法规知识图谱增强的交通视频问答方法};
-    \node[chapter] (chapter5) at (7.55,5.16) {第五章\quad 基于观测证据图的四维交通场景重建方法};
-    \node[chapter] (chapter6) at (7.55,6.45) {第六章\quad 总结与展望};
+    \node[chapter] (chapter2) at (7.55,1.29) {第二章\quad 交通语料库构建方法};
+    \node[chapter] (chapter3) at (7.55,2.58) {第三章\quad 基于自适应知识图增强的交通事故知识问答方法};
+    \node[chapter] (chapter4) at (7.55,3.87) {第四章\quad 基于异构语义表征增强与去噪的交通知识问答方法};
+    \node[chapter] (chapter5) at (7.55,5.16) {第五章\quad 基于法规知识图谱增强的交通视频问答方法};
+    \node[chapter] (chapter6) at (7.55,6.45) {第六章\quad 基于观测证据图的四维交通场景重建方法};
+    \node[chapter] (chapter7) at (7.55,7.74) {第七章\quad 总结与展望};
 
-    \node[group,minimum height=3.36cm] (qa) at (.715,2.58) {道路\\交通\\问答};
+    \node[group,minimum height=.78cm] (corpus) at (.715,1.29) {语料\\构建};
+    \node[group,minimum height=3.36cm] (qa) at (.715,3.87) {道路\\交通\\问答};
     \node[group,minimum height=1.18cm,font=\songti\fontsize{10bp}{10.6bp}\selectfont]
-      (reconstruction) at (.715,5.16) {四维\\场景\\重建};
+      (reconstruction) at (.715,6.45) {四维\\场景\\重建};
 
-    \foreach \source/\destination in {1/2,2/3,3/4,4/5,5/6}
+    \foreach \source/\destination in {1/2,2/3,3/4,4/5,5/6,6/7}
       \draw[flow] (chapter\source.south)--(chapter\destination.north);
     \node[anchor=west,inner sep=0pt,font=\songti\fontsize{9bp}{11bp}\selectfont]
-      at (7.78,1.935) {共享事故知识图谱};
-    \foreach \i in {2,3,4}
+      at (7.78,1.935) {事故知识语料与交通法规语料};
+    \draw[flow] (chapter2.west)--(corpus.east);
+    \foreach \i in {3,4,5}
       \draw[flow] (chapter\i.west)--(qa.east |- chapter\i.west);
-    \draw[flow] (chapter5.west)--(reconstruction.east);
+    \draw[flow] (chapter6.west)--(reconstruction.east);
   \end{tikzpicture}
   \endgroup
   \caption{论文章节安排图}
