@@ -2366,6 +2366,7 @@
     \cleardoublepage
   \fi
   \chd@chapter{\listfigurename}%
+  \addcontentsline{toc}{chapter}{\listfigurename}%
   \@starttoc{lof}%
 }
 \renewcommand\listoftables{%
@@ -2373,6 +2374,7 @@
     \cleardoublepage
   \fi
   \chd@chapter{\listtablename}%
+  \addcontentsline{toc}{chapter}{\listtablename}%
   \@starttoc{lot}%
 }
 
@@ -2387,6 +2389,7 @@
     \pagestyle{headings}%
   \fi
   \chd@chapter{\chd@notation@name}%
+  \addcontentsline{toc}{chapter}{\chd@notation@name}%
 }{%
   \ifchd@degree@graduate
     \clearpage

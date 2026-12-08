@@ -12,11 +12,11 @@
 
 第~\ref{sec:ch4-rule-construction} 节已将交通法规的主体、适用条件与行为要求组织为规则三元组。在此基础上，规则的选择取决于问题和场景两方面。“事故可能由什么引起”只给出了判断目标，同样的问法可以出现在路口通行、车辆并线或驶离道路等场景中。仅给出画面，路口处的信号灯又可能对应车辆通行或设施维护等不同规定。模型需要从法规中找出与当前行为有关的那项要求，再回到视频确认选项所述的对象和动作。
 
-为解决上述问题，本章提出基于法规知识图谱增强的交通视频问答方法 CATK-VideoQA。如图~\ref{fig:ch4-architecture} 所示，模型以交通视频、问题及第~\ref{chap:traffic-corpus} 章构建的法规知识图谱为输入。模型从视频中提取外观与运动特征，同时生成场景描述。检索模块利用问题和描述分别查找相关规则，优先保留两者共同指向的条目。为判断规则涉及的行为是否出现在画面中，模型再将入选规则与问题引导的视频特征融合。答案预测模块据此比较各候选选项，选取得分最高的一项。
+为解决上述问题，本章提出基于法规知识图谱增强的交通视频问答方法 CATK-VideoQA。如图~\ref{fig:ch4-architecture} 所示，本文首先将第~\ref{chap:traffic-corpus} 章构建的法规三元组语料组织为知识图谱，以主体与客体为节点、关系为有向边，保留节点表述中的适用条件。模型从视频中提取外观与运动特征，同时生成场景描述。检索模块利用问题和描述分别查找图谱中的相关规则，优先保留两者共同指向的条目。为判断规则涉及的行为是否出现在画面中，模型再将入选规则与问题引导的视频特征融合。答案预测模块据此比较各候选选项，选取得分最高的一项。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/chapter04/catk_framework_original.pdf}
+  \includegraphics[width=\linewidth]{figures/chapter04/catk_triple_graph_fusion_zh.png}
   \caption{基于法规知识图谱增强的交通视频问答框架}
   \label{fig:ch4-architecture}
 \end{figure}

@@ -1,30 +1,32 @@
 % !TeX root = ../main.tex
-
 \chdsetup{
-  keywords  = {学位论文, 摘要, 关键词},
-  keywords* = {dissertation, abstract, keywords},
+ keywords={交通知识图谱, 交通事故问答, 视频问答, 四维场景重建, 图增强},
+ keywords*={traffic knowledge graphs, traffic accident question answering, video question answering, four-dimensional scene reconstruction, graph augmentation},
 }
-
 \begin{abstract}
-  摘要分中文和英文两种，中文在前，英文在后，博士论文中文摘要一般以 5000 字为宜，硕士论文中文摘要一般以 3000 字为宜。
-  英文摘要的篇幅参照中文摘要。
+道路交通事件的分析往往需要综合事故记录、交通法规和行车图像。事故记录载明事件发生的地点及其通行影响，法规规定特定条件下交通参与者可以或应当采取的行为，行车图像则记录车辆运动及道路环境随时间发生的变化。利用这些信息回答问题或还原场景时，困难之一在于确定观测与对象之间的对应关系。同一道路可关联多起事故，各起事故的受阻部位却不相同。同一项通行规定可涉及多种险情，仅凭车辆出现在路口也难以确定哪项规定适用于当前行为。类似地，在根据离散时刻的图像重建动态场景时，同一轮廓在多帧中的偏差可能来自不同表面，仅依据单帧误差难以确定应修正的空间位置。围绕上述问题，本文研究面向道路交通问答与场景重建的图增强方法。在问答任务中，以有向关系保留事故事实的归属及交通规则的适用条件，根据问题确定所需证据。在场景重建任务中，以观测与三维基元之间的连接表达不同源帧对同一基元的修正依据。主要研究内容如下。
 
-  关键词另起一行并隔行排列于摘要下方，左顶格，中文关键词间空一字或用分号“，”隔开，英文关键词之间用逗号“,”或分号“;”隔开。
+（1）针对交通问答中事实归属与规则适用范围的表达问题，构建事故知识语料和法规知识语料。对于事故记录，从结构化字段和描述文本中提取实体与关系，在地理范围内消解地点名称的歧义，以共享地点连接不同事故。对于同一描述中出现的受阻部位及其状态，以局部事件保存二者的配对关系。基于 US-Accidents 数据集中的罗德岛州记录，构建包含 71\,223 个节点和 482\,073 条三元组的知识图谱，并形成 5\,600 条附有标准答案及支持路径的问答样本。对于交通法规，将条款中的适用条件附于相应主体或行为，经复核与去重形成 741 条有向规则，使检索能够区分同一行为在不同道路条件下受到的约束。
 
-  中文摘要是论文内容的总结概括，应简要说明论文的研究目的、基本研究内容、研究方法或过程、结果和结论，突出论文的创新之处。
-  摘要应具有独立性和自明性，即不用阅读全文，就能获得论文必要的信息。
-  摘要中不宜使用公式、图表，不引用文献。
+（2）针对跨事故问题所需事实分散、检索深度随问题变化的特点，提出基于自适应知识图增强的事故问答方法。模型从问题指明的事故出发，依据已保留的事实确定下一跳候选实体，同时将中间事实加入查询上下文。例如，在查询同街道其他事故的受影响部位时，两起事故之间的道路联系确定后续查询对象，原问题中的部位要求则限定所需属性。在所得问题相关图上，模型通过图卷积聚合实体邻域信息，再根据问题选择性地保留节点特征并对候选实体评分。在 1\,680 道测试问题上，完整支持证据覆盖率为 97.08\%，答案首位命中率为 94.84\%。去除逐跳查询更新后，首位命中率降至 44.70\%，表明后续检索需要利用前一跳确定的关联对象。
 
-  中文关键词是为了文献标引工作从论文中选取出来用以表示全文主题内容信息的单词和术语，一般 3～8 个词，要求能够准确概括论文的核心内容。
+（3）针对候选子图输入语言模型时容易混淆实体角色与属性归属的问题，提出基于异构语义表征增强与去噪的交通知识问答方法。模型分别编码每条事实的头实体、关系和尾实体，依据不同事实共享端点的位置以及问题条件分解角色特征，将相关证据压缩为固定长度的连续知识前缀。为在压缩过程中保留关系方向，本文以语言模型读取事实文本时的隐状态为参照，同时约束原始事实的表示及交换头尾实体前后的表示变化。对于包含相同道路和部位名称的多条事实，这一设计使模型能够利用部位所属的阻断事件区分不同事故，并依据选项标签的条件概率作答。
+
+（4）针对交通视频问答中规则检索需要兼顾提问意图与现场条件的问题，提出法规知识图谱增强的交通视频问答方法。问题用于限定所需判断的行为或措施，场景描述用于识别规则适用的参与者及道路条件。模型分别从两路检索完整规则，优先保留共同选中的条目，再结合视频中的外观和运动特征比较候选答案。在 SUTD-TrafficQA 数据集上，联合检索的准确率为 52.4\%，较仅按问题或仅按描述检索分别提高 0.9 和 1.5 个百分点。案例分析表明，道路设施改进措施可以由现场状况和相应规定共同确定，而当同一规则适用于多种险情时，区分事故类型仍需依据车辆轨迹及接触对象。
+
+（5）针对车载图像的局部渲染误差难以归因到具体三维基元的问题，提出基于观测证据图的四维交通场景重建方法。模型将初始高斯场景投影至各源帧，计算颜色和边界误差对基元中心位移的响应，并沿观测与基元之间的图边汇集不同视角给出的修正方向。在四个 Waymo 开发场景中，中心修正使时间插值图像的整图峰值信噪比由 26.096 提高至 26.677~dB。对于基元位置确定后仍存在的静态表面外观偏差，进一步利用基元在多帧颜色合成中的可见贡献修正其不透明度。在独立考察该项修正的 202 个验证场景上，整图峰值信噪比由冻结解码模型的 26.881 提高至 27.480~dB，其中 198 个场景的平均峰值信噪比得到提高。
 \end{abstract}
 \cleardoublepage
 \begin{abstract*}
-  This is a sample document of CHD thesis \LaTeX{} template for bachelor,
-  master and doctor. The template is created by leiqi and xiaoleeza, which
-  orignate from the template created by zepinglee and seisman. The template meets the
-  equirements of CHD thesis writing standards.
+Road traffic analysis draws on accident reports, traffic regulations, and images recorded by moving vehicles. These sources describe where an event occurred, which actions are permitted under specified conditions, and how a scene changes over time. Their use in question answering and scene reconstruction requires assigning evidence to the correct object. Two accidents on the same road may affect different lanes, and the same traffic rule may apply to several hazards. In reconstruction, an image discrepancy at an apparent boundary may arise from different surfaces across views. This dissertation studies graph augmentation for road traffic question answering and scene reconstruction. Directed relations identify the accident to which a fact belongs and the conditions under which a rule applies. For reconstruction, edges link source observations to the three-dimensional primitives whose parameters they constrain. The main contributions are as follows.
 
-  This document will show the usage of basic commands provided by \LaTeX{} and
-  some features provided by the template. For more information, please refer to
-  the template document chdthesis.pdf.
+(1) Two corpora are constructed for accident facts and traffic rules. Entities and relations are extracted from structured fields and accident descriptions. Place names are disambiguated within their geographic scope, and shared locations connect accident records. Local event nodes associate an affected lane or shoulder with its reported status. Rhode Island records from US-Accidents yield a graph of 71,223 nodes and 482,073 triples, along with 5,600 questions annotated with answers and supporting paths. In the regulatory corpus, qualifying conditions remain attached to the relevant subject or action. Review and deduplication yield 741 directed rules that distinguish constraints on the same action under different road conditions.
+
+(2) An adaptive graph retrieval method addresses questions whose answers require facts from multiple accidents. Starting from the accident identified in the question, each retrieval step uses retained facts both to identify the next candidate entities and to update the query. When a question asks which part of a road was affected by another accident on the same street, the shared street identifies the accident to investigate, while the original question specifies the attribute to retrieve. Graph convolution aggregates neighboring facts, and a question-conditioned filter selects features for ranking answer entities. On 1,680 test questions, retrieval recovers all supporting facts for 97.08\% of questions, and the top-ranked entity is correct for 94.84\%. Removing query updates reduces top-one accuracy to 44.70\%.
+
+(3) A method for enhancing and denoising heterogeneous semantic representations preserves entity roles when a candidate graph is passed to a language model. The head, relation, and tail of each fact are encoded separately. The question and the positions of shared endpoints guide the decomposition of role features, and relevant evidence is compressed into a continuous prefix of fixed length. The language model's hidden states when reading the facts as text provide a reference for alignment. Training constrains both the representation of the original facts and its change when head and tail are exchanged. This design preserves the distinction between parts affected by different accidents even when road and lane names recur. Answers are selected by the conditional probabilities of the option labels.
+
+(4) A regulation-augmented video question answering method retrieves rules using both the question and a scene description. The question specifies the action or measure under consideration, while the description supplies the road conditions and participants. Rules retrieved by both queries receive priority. Appearance and motion features are then used with the selected rules to compare answer options. On SUTD-TrafficQA, joint retrieval achieves 52.4\% accuracy, exceeding question-only and description-only retrieval by 0.9 and 1.5 percentage points, respectively. In the cases examined, a rule and the observed road condition jointly support a choice of infrastructure improvement. When a rule applies to more than one hazard, identifying the accident type still requires evidence of the vehicle's trajectory and what it contacted.
+
+(5) An observation evidence graph links local rendering errors in onboard images to Gaussian primitives in a dynamic traffic scene. The initial scene is rendered at the source times. Responses of color and boundary errors to primitive displacements are aggregated across observations to correct primitive centers. On four Waymo development scenes, center correction raises full-image peak signal-to-noise ratio (PSNR) for temporal interpolation from 26.096 to 26.677~dB. A separate experiment addresses residual appearance errors on static surfaces by correcting primitive opacity according to each primitive's visible contribution across frames. On 202 validation scenes, this correction raises full-image PSNR from 26.881 to 27.480~dB relative to the frozen decoder, with higher mean PSNR in 198 scenes.
 \end{abstract*}
