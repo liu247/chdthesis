@@ -1,0 +1,26 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{SUTD-TrafficQA上的答案预测准确率（\%）}
+  \label{tab:ch4-compare}
+  \small
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+    \toprule
+    方法 & 基本理解 & 归因分析 & 反思分析 & 反事实 & 事件预测 & 逆向推理 & 总体 \\
+    \midrule
+    Eclipse       & -- & -- & -- & -- & -- & -- & 37.1 \\
+    TK-QC\cite{ch4tkqc} & -- & -- & -- & -- & -- & -- & 49.2 \\
+    CLIP+Adapter  & 35.8 & 32.1 & 33.1 & 42.3 & 32.0 & 35.4 & 34.8 \\
+    CLIP+LoRA     & 38.7 & 38.1 & 34.5 & 37.9 & 38.7 & 36.7 & 38.3 \\
+    CMCIR         & 34.6 & 43.9 & 35.8 & 48.1 & 39.9 & 46.5 & 38.3 \\
+    Tem-Adapter   & 46.0 & 47.7 & 34.5 & 55.0 & 36.5 & 44.6 & 46.0 \\
+    MDIF          & 37.1 & 53.2 & \underline{39.2} & 47.6 & \textbf{50.6} & 51.5 & -- \\
+    CFMMC-Align   & \underline{46.7} & \underline{58.3} & 36.5 & \underline{56.2} & 42.6 & \underline{56.5} & \underline{50.2} \\
+    \midrule
+    CATK-VideoQA  & \textbf{48.5} & \textbf{60.5} & \textbf{40.6} & \textbf{61.1} & \underline{47.5} & \textbf{60.2} & \textbf{52.4} \\
+    \bottomrule
+  \end{tabular*}
+  \par\smallskip
+  \parbox{\linewidth}{\footnotesize 加粗和下划线标示列内最高值和次高值。Eclipse 与 TK-QC 仅报告总体值。MDIF 所列总体值为 $38.9\%$，按六类准确率与题数加权得 $43.0\%$，故仅比较其分项。}
+\end{table}%

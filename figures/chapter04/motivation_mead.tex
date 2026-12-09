@@ -1,0 +1,80 @@
+% !TeX root = ../../main.tex
+% Layout follows MEAD Fig. 1. Constructed diversion-sign example, not a test item.
+\resizebox{.64\linewidth}{!}{%
+\begin{tikzpicture}[x=.018cm,y=-.018cm,
+    font=\fontsize{12.1}{14}\selectfont,inner sep=1.2pt,
+    panel/.style={draw=black!80,line width=.62pt},
+    labeltext/.style={font=\fontsize{11.4}{13}\selectfont},
+    entity/.style={circle,inner sep=0pt,outer sep=.6pt,
+      minimum size=16pt,line width=.85pt},
+    kgrel/.style={-{Stealth[length=3.8pt,width=3pt]},draw=black!65,line width=.64pt},
+    linkword/.style={labeltext,midway,inner sep=.7pt},
+    sample/.style={draw=black!88,line width=.55pt},
+    leader/.style={-{Stealth[length=4pt,width=3.4pt]},line width=.65pt}]
+  \definecolor{motBlue}{HTML}{638EC3}
+  \definecolor{motGold}{HTML}{D69E1D}
+  \definecolor{motRed}{HTML}{B95055}
+  \definecolor{motGreen}{HTML}{76A05D}
+  \definecolor{motTextCloud}{HTML}{EAF4FC}
+  \definecolor{motGraphCloud}{HTML}{FFF7EB}
+
+  % Question across the top, graph and modality spaces below, as in the source.
+  \draw[panel,fill=blue!3] (1,1) rectangle (918,120);
+  \draw[panel,fill=orange!3] (1,127) rectangle (425,579);
+  \draw[panel,fill=green!2] (433,127) rectangle (918,579);
+  \draw[panel] (1,45)--(918,45) (1,168)--(425,168) (433,168)--(918,168);
+  \node at (459,23) {（a）交通事故问答示例};
+  \node at (213,148) {（b）题干与图节点的实体配对};
+  \node at (675,148) {（c）文本与图谱的表征分布示意};
+  \node[labeltext,anchor=west] at (22,70) {事故发生后，哪种标志既能像固定指路标志一样指引路线，又能更新绕行信息？};
+  \node[labeltext,anchor=west] at (22,98) {A. 限速标志\quad B. 限高标志\quad C. 固定指路标志\quad D. 可变信息标志（标准答案）};
+
+  % The two distinct sign concepts share a function, but have different displays.
+  \node[entity,draw=motGold,fill=motGold!35] (guidance) at (213,223) {};
+  \node[entity,draw=motBlue,fill=motBlue!23] (fixedsign) at (165,315) {};
+  \node[entity,draw=motBlue,fill=motBlue!23] (variablesign) at (261,315) {};
+  \node[entity,draw=motGreen,fill=motGreen!23] (staticinfo) at (103,410) {};
+  \node[entity,draw=motGreen,fill=motGreen!23] (dynamicinfo) at (323,410) {};
+  \node[labeltext] at (213,190) {路线指引};
+  \node[labeltext,anchor=east] at (145,315) {固定指路标志};
+  \node[labeltext,anchor=west] at (281,315) {可变信息标志};
+  \node[labeltext] at (103,444) {固定方向信息};
+  \node[labeltext] at (323,444) {动态绕行信息};
+  \draw[kgrel] (fixedsign)--node[linkword,left=2pt]{用于} (guidance);
+  \draw[kgrel] (variablesign)--node[linkword,right=2pt]{用于} (guidance);
+  \draw[kgrel] (fixedsign)--node[linkword,right=2pt]{显示} (staticinfo);
+  \draw[kgrel] (variablesign)--node[linkword,left=2pt]{显示} (dynamicinfo);
+
+  \draw[black!30,line width=.45pt] (20,471)--(406,471);
+  \node[labeltext] at (84,492) {题干词语};
+  \node[labeltext] at (242,492) {图节点};
+  \node[labeltext] at (372,492) {配对};
+  \node[labeltext] at (84,526) {固定指路标志};
+  \node[labeltext] at (242,526) {固定指路标志};
+  \node[labeltext,text=motGreen!65!black] at (372,526) {正对};
+  \node[labeltext] at (84,560) {固定指路标志};
+  \node[labeltext] at (242,560) {可变信息标志};
+  \node[labeltext,text=motRed!80!black] at (372,560) {负对};
+
+  % Squares and circles reproduce the original schematic, not measured samples.
+  \draw[sample,fill=motTextCloud] (563,281) circle[radius=1.78cm];
+  \draw[sample,fill=motGraphCloud] (797,473) circle[radius=1.78cm];
+  \foreach \x/\y/\c in {504/253/100,548/224/70,608/232/37,592/277/100,
+                           638/282/70,508/321/70,553/298/37,551/354/24,609/338/70}
+    \draw[sample,fill=motBlue!\c] (\x-12,\y-12) rectangle (\x+12,\y+12);
+  \foreach \x/\y/\c in {763/427/87,829/419/100,731/489/88,770/500/62,
+                           828/486/90,861/469/64,775/544/78,852/527/86}
+    \draw[sample,fill=yellow!50!orange!\c] (\x,\y) circle[radius=.223cm];
+  \draw[dashed,line width=.55pt] (609,338) circle[radius=.38cm]
+                                (763,427) circle[radius=.43cm];
+  \draw[dashed,draw=black!70,line width=.47pt]
+    (576,329) .. controls (585,260) and (814,384) .. (789,442)
+              .. controls (767,498) and (574,382) .. cycle;
+  \draw[<->,>=stealth,draw=motRed,line width=1.05pt]
+    (630,350)--node[midway,above,sloped,inner sep=2pt,labeltext,text=black]{同一实体} (739,413);
+  \draw[leader,draw=motBlue] (588,372)--(522,483);
+  \node[labeltext,align=center,text=motBlue!85!black] at (541,526) {题干中的\\“固定指路标志”};
+  \draw[leader,draw=motGold] (771,404)--(829,295);
+  \node[labeltext,align=center,text=motGold!78!black] at (810,246) {图谱中的\\“固定指路标志”};
+\end{tikzpicture}%
+}

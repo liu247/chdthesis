@@ -1,0 +1,19 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{不同推理深度下的答案准确率与证据覆盖}
+  \label{tab:ch2-supported}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    问题范围 & 题数 & Hits@1（\%）$\uparrow$ & CER（\%）$\uparrow$ \\
+    \midrule
+    一跳问题 & 518 & 95.69 & 98.84 \\
+    两跳问题 & 117 & 98.58 & 100.00 \\
+    三跳问题 & 1\,025 & 94.41 & 96.00 \\
+    四跳问题 & 20 & 73.33 & 90.00 \\
+    \midrule
+    全部问题 & 1\,680 & 94.84 & 97.08 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

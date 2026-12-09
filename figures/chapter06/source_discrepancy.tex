@@ -1,0 +1,16 @@
+% Same source image (scene 100, camera 0, frame 0) across all three panels.
+% Original ICASSP component exports, as recorded in frameworks/atomic_manifest.json.
+\begin{figure}[!htbp]
+  \centering
+  \begingroup
+  \fontsize{9.5bp}{12bp}\selectfont
+  \def\chfivesource#1#2{\begin{minipage}[t]{.323\linewidth}\centering
+    \includegraphics[width=\linewidth]{chapter06/rendering/#1}\par
+    \smallskip #2\end{minipage}}%
+  \chfivesource{source_observation.png}{（a）源帧实拍图像}\hfill
+  \chfivesource{source_render.png}{（b）初始高斯渲染图像}\hfill
+  \chfivesource{residual_rgb.png}{（c）颜色残差幅度}
+  \endgroup
+  \caption{同一车载观测下的实拍图像、初始场景渲染及颜色残差}
+  \label{fig:ch5-source-discrepancy}
+\end{figure}

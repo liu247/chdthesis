@@ -1,0 +1,33 @@
+% !TeX root = ../../main.tex
+\begin{table}[!ht]
+\centering
+\caption{常用数学符号}\label{tab:front-symbols}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.68\linewidth}@{}}
+\toprule
+数学符号 & 表示内容 \\
+\midrule
+$\sigma(x),\zeta(x)$ & 分别为 Logistic 函数与 Softplus 函数，取值为 $(1+\exp(-x))^{-1}$ 与 $\log(1+\exp x)$ \\
+$q$ & 自然语言问题 \\
+$\mathcal{E}_q$ & 问题实体在事故知识图谱中对应的节点集合 \\
+$\mathcal{C}_0$ & 第一跳候选三元组集合 \\
+$\bm v_q,\bm v_t$ & 完整问题与候选三元组的检索向量 \\
+$q^{(h)}$ & 第 $h$ 步检索使用的查询上下文，$q^{(0)}=q$ \\
+$\mathcal G_q$ & 与问题相关的候选子图 \\
+$(h_i,r_i,t_i)$ & 第 $i$ 条有向事实的头实体、关系与尾实体 \\
+$\mathcal{C}$ & 选项判别任务中给定的候选答案集合 \\
+$\bm A$ & 候选事故子图的邻接矩阵 \\
+$\mathcal L_{\mathrm{MNL}}$ & 遮盖节点的标签预测损失 \\
+$\mathcal L_{\mathrm{FA}}$ & 文本与图特征的配对对齐损失 \\
+$\bm S_q,\bm S_c$ & 问题与场景描述两路查询对候选规则的相关性得分矩阵 \\
+$\mathcal{R}_q,\mathcal{R}_c$ & 问题与场景描述两路检索得到的规则索引集合 \\
+$\mathcal{I},\mathcal{D}$ & 两路共同检出与仅由一路检出的规则集合 \\
+$\mathcal{V}_i$ & 第 $i$ 个基元在不透明度修正中使用的有效观测集合 \\
+$\bm f_{i,s}$ & 第 $s$ 个源帧对第 $i$ 个基元的观测向量 \\
+$\bm m_{i,s}$ & 从源帧观测传递给基元的消息向量 \\
+$\omega_{i,s}$ & 汇集源帧消息时的归一化权重 \\
+$\alpha'_i$ & 修正后第 $i$ 个静态高斯基元的不透明度 \\
+\bottomrule
+\end{tabular*}
+\end{table}%

@@ -261,3 +261,14 @@ TSWLatexianTemp*
 
 # standalone packages
 *.sta
+
+.DS_Store
+
+# Local research data
+/src/
+*.csv
+*.tsv
+*.jsonl
+*.parquet
+/figures/**/*.json
+/tables/**/*.json

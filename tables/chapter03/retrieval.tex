@@ -1,0 +1,18 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{交通事故问答数据集上的知识检索性能对比}
+  \label{tab:ch2-retrieval}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    方法 & AER\%$\uparrow$ & SER\%$\uparrow$ & CER\%$\uparrow$ \\
+    \midrule
+    TF--IDF & 31.52 & 52.58 & 30.24 \\
+    BM25 & \underline{44.10} & \underline{70.94} & \underline{41.61} \\
+    RoBERTa 稠密检索 & 28.89 & 44.57 & 27.08 \\
+    \midrule
+    本章方法 & \textbf{97.40} & \textbf{98.80} & \textbf{97.08} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

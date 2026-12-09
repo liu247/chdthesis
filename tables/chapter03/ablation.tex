@@ -1,0 +1,19 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{交通事故问答数据集上的模型组件消融实验结果}
+  \label{tab:ch2-ablation}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    模型配置 & Hits@1（\%）$\uparrow$ & MRR（\%）$\uparrow$ & 宏平均 Hits@1（\%）$\uparrow$ \\
+    \midrule
+    去除检索中的问题更新 & 44.70 & 45.26 & 52.05 \\
+    去除 Mamba & 87.26 & 91.87 & 85.06 \\
+    自注意力替换 Mamba & 85.16 & 90.52 & 82.98 \\
+    去除选择模块的问题条件 & \underline{94.27} & \underline{95.73} & \underline{90.29} \\
+    \midrule
+    完整模型 & \textbf{94.84} & \textbf{96.08} & \textbf{90.82} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

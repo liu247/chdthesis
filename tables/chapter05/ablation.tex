@@ -1,0 +1,23 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{不同知识表示、检索输入及训练目标下的答案预测准确率}
+  \label{tab:ch4-ablation}
+  \begin{tabular*}{0.86\linewidth}{@{\extracolsep{\fill}}llr@{}}
+    \toprule
+    比较条件 & 实验配置 & 总体准确率（\%） \\
+    \midrule
+    知识表示 & 无外部知识 & 49.5 \\
+             & 规则文本 & \underline{50.3} \\
+             & 规则三元组 & \textbf{52.4} \\
+    \midrule
+    检索输入 & 仅问题 & \underline{51.5} \\
+             & 仅视频描述 & 50.9 \\
+             & 问题与视频描述 & \textbf{52.4} \\
+    \midrule
+    训练目标 & 仅粗粒度对比损失 & \underline{49.6} \\
+             & 仅细粒度对比损失 & 48.1 \\
+             & 粗细粒度联合对比损失 & \textbf{52.4} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

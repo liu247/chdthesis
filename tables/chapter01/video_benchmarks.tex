@@ -1,0 +1,23 @@
+% !TeX root = ../../main.tex
+\begin{table}[!htbp]
+  \centering
+  \caption{代表性视频问答与驾驶解释数据集}
+  \label{tab:ch1-video-benchmarks}
+  \begingroup
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}p{.25\linewidth}p{.29\linewidth}p{.37\linewidth}@{}}
+    \toprule
+    数据集 & 主要判断对象 & 主要标注内容 \\
+    \midrule
+    KnowIT VQA\cite{vqaKnowit} & 片段事件及其剧情背景 & 问答选项、观众提供的背景知识 \\
+    BDD-X\cite{introvideokim2018bddx} & 本车驾驶动作及其理由 & 分别记录动作描述和人的行为解释 \\
+    NExT-GQA\cite{introvideoxiao2024nextgqa} & 视频问题及其支持时段 & 正确答案、支持答案的视频时间区间 \\
+    SUTD-TrafficQA\cite{ch4sutd} & 道路事件及备选情形 & 问题类型、候选答案和正确选项 \\
+    LingoQA\cite{introvideomarcu2024lingoqa} & 行车场景的开放式提问 & 用自然语言给出的参考回答 \\
+    TUMTraf VideoQA\cite{ch1tumtraf} & 路侧视频中的指定对象 & 多选答案、指代对象的描述及时空位置 \\
+    \bottomrule
+  \end{tabular*}
+  \endgroup
+\end{table}%

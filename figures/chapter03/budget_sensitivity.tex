@@ -1,0 +1,39 @@
+% Source: results/parameters_tau025_20261110/summary.json.
+% Fixed retrained full-model seed-17 weights; H_max=4; K sweep uses tau=.25.
+\usepgfplotslibrary{groupplots}
+\begin{tikzpicture}
+  \definecolor{chTwoBudgetBlue}{RGB}{67,111,219}
+  \definecolor{chTwoBudgetOrange}{RGB}{217,119,36}
+  \begin{groupplot}[
+    group style={group size=2 by 1,horizontal sep=1.9cm},
+    width=6.35cm,height=4.6cm,
+    /tikz/font=\fontsize{10.5}{12.5}\selectfont,
+    tick label style={font=\fontsize{10.5}{12.5}\selectfont},
+    label style={font=\fontsize{10.5}{12.5}\selectfont},
+    axis background/.style={fill=white},
+    axis line style={draw=gray!75,line width=0.5pt},
+    tick style={draw=black,line width=0.4pt},
+    tick align=inside,axis lines=box,grid=none,scaled ticks=false,
+    ymin=85,ymax=100,ytick={85,90,95,100},
+    ylabel={指标值（\%）},
+    legend style={draw=none,fill=none,font=\small,at={(0.5,1.04)},anchor=south,legend columns=2},
+    every axis plot/.append style={line width=0.85pt,mark size=2pt}
+  ]
+    \nextgroupplot[
+      xmin=0.13,xmax=0.57,xtick={0.15,0.25,0.35,0.45,0.55},
+      xlabel={(a) 相关性阈值 $\tau$}
+    ]
+    \addplot[color=chTwoBudgetBlue,mark=*] coordinates {(0.15,94.16667) (0.25,95.05952) (0.35,93.98810) (0.45,92.50000) (0.55,89.22619)};
+    \addlegendentry{Hits@1}
+    \addplot[color=chTwoBudgetOrange,mark=square*,dashed,mark options={solid,draw=chTwoBudgetOrange,fill=chTwoBudgetOrange,line width=0.4pt}] coordinates {(0.15,98.63095) (0.25,97.08333) (0.35,95.05952) (0.45,92.55952) (0.55,88.69048)};
+    \addlegendentry{CER}
+    \nextgroupplot[
+      xmin=2,xmax=34,xtick={4,8,16,32},
+      xlabel={(b) 每跳保留数量 $K$}
+    ]
+    \addplot[color=chTwoBudgetBlue,mark=*] coordinates {(4,95.00000) (8,95.17857) (16,95.05952) (32,94.82143)};
+    \addlegendentry{Hits@1}
+    \addplot[color=chTwoBudgetOrange,mark=square*,dashed,mark options={solid,draw=chTwoBudgetOrange,fill=chTwoBudgetOrange,line width=0.4pt}] coordinates {(4,95.77381) (8,97.08333) (16,97.08333) (32,97.08333)};
+    \addlegendentry{CER}
+  \end{groupplot}
+\end{tikzpicture}

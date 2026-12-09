@@ -1,0 +1,106 @@
+% !TeX root = ../../main.tex
+% MEAD fusion.pdf. The key and the selective-scan inset occupy the left column.
+\resizebox{.64\linewidth}{!}{%
+\begin{tikzpicture}[x=.029cm,y=-.029cm,font=\songti\fontsize{11.8}{13.2}\selectfont,
+    frame/.style={draw=mafInk,line width=.65pt},
+    flow/.style={draw=mafInk,-{Stealth[length=3.7pt,width=3.2pt]},line width=.68pt},
+    box/.style={frame,rectangle,fill=white,inner sep=1pt,align=center},
+    key/.style={box,minimum width=2.03cm,minimum height=.46cm},
+    keytext/.style={anchor=west,inner sep=0pt,font=\songti\fontsize{11.1}{12.6}\selectfont},
+    lane/.style={box,minimum width=2.24cm,minimum height=.60cm},
+    joint/.style={circle,frame,fill=white,inner sep=0pt,minimum size=.63cm},
+    writing/.style={align=center,inner sep=0pt}]
+  \definecolor{mafInk}{HTML}{1E3037}
+  \definecolor{mafG}{HTML}{ECF6FC}
+  \definecolor{mafT}{HTML}{FFF8E6}
+  \definecolor{mafBlue}{HTML}{A3C8E7}
+  \definecolor{mafScan}{HTML}{87CEEA}
+  \definecolor{mafKAN}{HTML}{DDEBDB}
+  \definecolor{mafGold}{HTML}{F4C14E}
+  \draw[frame,fill=mafKAN!16] (3,4) rectangle (539,426);
+  \node[writing,anchor=west] at (23,17) {模态增强融合};
+  % Legend occupies the upper left of the original figure.
+  \draw[frame,fill=white] (15,34) rectangle (247,200);
+  \foreach \yy/\sym/\tone/\keytext in {
+      58/T-Conv/mafT/文本一维卷积,
+      87/G-Conv/mafG/图特征一维卷积,
+      148/TA-SSM/mafT/文本增强状态空间模型,
+      179/GA-SSM/mafG/图增强状态空间模型}{
+    \node[key,fill=\tone] at (64,\yy) {\sym};
+    \node[keytext] at (104,\yy) {\keytext};
+  }
+  \node[circle,fill=mafBlue,minimum size=.53cm,inner sep=0pt] at (64,117) {$\sigma$};
+  \node[keytext] at (104,117) {SiLU 激活函数};
+
+  % The lower left inset specifies both argument paths of selective scan.
+  \draw[frame,fill=mafG!32] (15,207) rectangle (247,417);
+  \node[writing,anchor=west] at (23,222) {增强状态空间模型};
+  \node[box,fill=mafScan,minimum width=2.94cm,minimum height=.93cm] (scan) at (146,255) {选择性扫描};
+  \node[writing] (aa) at (36,243) {$\bm A$};
+  \node[writing] (dd) at (36,262) {$\bm D$};
+  \draw[flow] (aa.east)--(scan.west |- aa.east);
+  \draw[flow] (dd.east)--(scan.west |- dd.east);
+  \draw[flow] (scan.east)--++(22,0);
+  \draw[frame,fill=mafKAN] (35,336)--(134,336)--(120,363)--(49,363)--cycle;
+  \draw[frame,fill=orange!27] (146,336)--(241,336)--(228,363)--(158,363)--cycle;
+  \node[writing] at (84,349) {线性投影};
+  \node[writing] at (194,349) {线性投影};
+  \node[writing] (e1) at (84,392) {嵌入};
+  \node[writing] (e2) at (194,392) {嵌入};
+  \draw[flow] (e1.north)--(84,363);
+  \draw[flow] (e2.north)--(194,363);
+  \draw[flow] (104,336)--(104,255 |- scan.south);
+  \node[writing] at (93,322) {$\bm C$};
+  \draw[flow] (171,336)--(171,255 |- scan.south);
+  \node[writing] at (161,322) {$\bm\Delta$};
+  \draw[flow] (215,336)--(215,266)--(scan.east |- 215,266);
+  \node[writing] at (204,322) {$\bm B$};
+  \draw[flow] (64,336)--(64,271)--(scan.west |- 64,271);
+
+  % Main graph and text streams, bottom to top.
+  \node[box,fill=mafG,minimum width=3.66cm,minimum height=.97cm] (ig) at (329,370) {};
+  \node[box,fill=mafT,minimum width=3.66cm,minimum height=.97cm] (it) at (468,370) {};
+  \foreach \xx/\col in {281/mafBlue,321/mafBlue!80!black,378/mafBlue!65!black,
+                        421/mafGold,461/mafGold!90!black,517/mafGold!85}{
+    \draw[frame,fill=\col] (\xx-9,360) rectangle (\xx+9,379);
+    \draw[frame] (\xx-6,360)--(\xx-6,379) (\xx+6,360)--(\xx+6,379);
+  }
+  \node[writing] at (350,369) {$\cdots$};
+  \node[writing] at (489,369) {$\cdots$};
+  \node[writing] at (329,405) {图节点嵌入};
+  \node[writing] at (468,405) {文本嵌入};
+  \foreach \k/\y/\gs/\ts in {1/312/归一化/归一化,2/268/线性投影/线性投影,3/224/G-Conv/T-Conv}{
+    \node[lane,fill=mafG] (g\k) at (329,\y) {\gs};
+    \node[lane,fill=mafT] (t\k) at (468,\y) {\ts};
+  }
+  \draw[flow] (ig.north)--(g1.south);
+  \draw[flow] (it.north)--(t1.south);
+  \foreach \a/\b in {1/2,2/3}{
+    \draw[flow] (g\a.north)--(g\b.south);
+    \draw[flow] (t\a.north)--(t\b.south);
+  }
+  \node[circle,fill=mafBlue,inner sep=0pt,minimum size=.53cm] (sg) at (329,182) {$\sigma$};
+  \node[circle,fill=mafBlue,inner sep=0pt,minimum size=.53cm] (st) at (468,182) {$\sigma$};
+  \draw[flow] (g3.north)--(sg.south);
+  \draw[flow] (t3.north)--(st.south);
+  \node[lane,fill=mafG,minimum width=2.85cm] (ga) at (329,133) {GA-SSM};
+  \node[lane,fill=mafT,minimum width=2.85cm] (ta) at (468,133) {TA-SSM};
+  \foreach \s/\t in {sg/ga,st/ta}{
+    \draw[flow] (\s.north)--(\t.south);
+  }
+  \draw[flow] (sg.north)--(329,166)--([xshift=-3mm]ta.south);
+  \draw[flow] (st.north)--(468,166)--([xshift=3mm]ga.south);
+  \node[joint] (pg) at (329,83) {$\times$};
+  \node[joint] (pt) at (468,83) {$\times$};
+  \node[joint] (sum) at (400,83) {$+$};
+  \draw[flow] (ga.north)--(pg.south);
+  \draw[flow] (ta.north)--(pt.south);
+  \draw[flow] (329,346)--(265,346)--(265,83)--(pg.west);
+  \draw[flow] (468,346)--(530,346)--(530,83)--(pt.east);
+  \draw[flow] (pg.east)--(sum.west);
+  \draw[flow] (pt.west)--(sum.east);
+  \node[lane,minimum width=3.14cm,fill=mafKAN] (kan) at (400,36) {KAN};
+  \draw[flow] (sum.north)--(kan.south);
+  \draw[flow] (kan.north)--(400,5);
+\end{tikzpicture}%
+}

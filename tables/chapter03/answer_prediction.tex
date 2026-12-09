@@ -1,0 +1,21 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{交通事故问答数据集上的答案预测性能对比}
+  \label{tab:ch2-main}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    方法 & Hits@1（\%）$\uparrow$ & MRR（\%）$\uparrow$ & 宏平均 Hits@1（\%）$\uparrow$ \\
+    \midrule
+    KV-MemNN & 87.42 & 91.18 & 84.43 \\
+    NSM & 32.22 & 45.42 & 41.51 \\
+    QRGAT & 90.40 & 92.84 & 86.48 \\
+    ReaRev & \underline{92.70} & \underline{94.02} & \underline{89.12} \\
+    RoBERTa-base & 83.43 & 89.11 & 80.73 \\
+    RoBERTa-large & 84.82 & 89.92 & 82.14 \\
+    \midrule
+    本章方法 & \textbf{94.84} & \textbf{96.08} & \textbf{90.82} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

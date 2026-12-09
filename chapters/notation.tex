@@ -3,83 +3,9 @@
 \renewcommand{\thetable}{0-\arabic{table}}
 表~\ref{tab:front-style} 说明本文数学记号的书写方式，表~\ref{tab:front-symbols} 给出常用符号的含义，表~\ref{tab:front-abbr} 列出主要缩略语及其中英文名称。
 
-\begin{table}[!ht]
-\centering
-\caption{不同数学表示的风格}\label{tab:front-style}
-\small
-\renewcommand{\arraystretch}{1.28}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.68\linewidth}@{}}
-\toprule
-符号 & 描述 \\
-\midrule
-$a$ & 标量，如权重系数或误差值 \\
-$\bm a$ & 向量，如节点特征或基元位移 \\
-$a_i$ & 标量序列的第 $i$ 项或向量的第 $i$ 个分量 \\
-$\bm a_i$ & 第 $i$ 个对象的向量表示 \\
-$\bm A$ & 矩阵，如事实连接类型矩阵 \\
-$A_{ij}$ & 矩阵 $\bm A$ 的第 $i$ 行、第 $j$ 列元素 \\
-$\mathcal A$ & 集合，如候选事实集合或观测集合 \\
-$\bm A\in\mathbb R^{m\times n}$ & 含 $m$ 行、$n$ 列的实矩阵 \\
-$f(\cdot)$ & 将输入映射为输出的函数 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{tables/frontmatter/mathematical_notation_styles.tex}
 \clearpage
-\begin{table}[!ht]
-\centering
-\caption{常用数学符号}\label{tab:front-symbols}
-\small
-\renewcommand{\arraystretch}{1.28}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.68\linewidth}@{}}
-\toprule
-数学符号 & 表示内容 \\
-\midrule
-$q$ & 自然语言问题 \\
-$\mathcal E_q$ & 问题实体在事故知识图谱中对应的节点集合 \\
-$\mathcal C_0$ & 第一跳候选三元组集合 \\
-$\bm v_q,\bm v_t$ & 完整问题与候选三元组的检索向量 \\
-$q^{(h)}$ & 第 $h$ 步检索使用的查询上下文，$q^{(0)}=q$ \\
-$\mathcal G_q$ & 与问题相关的候选子图 \\
-$(h_i,r_i,t_i)$ & 第 $i$ 条有向事实的头实体、关系与尾实体 \\
-$\mathcal C$ & 选项判别任务中给定的候选答案集合 \\
-$\bm A$ & 事实间端点连接类型矩阵 \\
-$\gamma_{ki}$ & 第 $k$ 个知识前缀位置对第 $i$ 条事实的读取权重 \\
-$\bm P$ & 输入语言模型的连续知识前缀矩阵 \\
-$\bm S_q,\bm S_c$ & 问题与场景描述两路查询对候选规则的相关性得分矩阵 \\
-$\mathcal R_q,\mathcal R_c$ & 问题与场景描述两路检索得到的规则索引集合 \\
-$\mathcal I,\mathcal D$ & 两路共同检出与仅由一路检出的规则集合 \\
-$\mathcal V_i$ & 第 $i$ 个基元在不透明度修正中使用的有效观测集合 \\
-$\bm f_{i,s}$ & 第 $s$ 个源帧对第 $i$ 个基元的观测向量 \\
-$\bm m_{i,s}$ & 从源帧观测传递给基元的消息向量 \\
-$\omega_{i,s}$ & 汇集源帧消息时的归一化权重 \\
-$\alpha'_i$ & 修正后第 $i$ 个静态高斯基元的不透明度 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{tables/frontmatter/mathematical_symbols.tex}
 \clearpage
-\begin{table}[!ht]
-\centering
-\caption{缩略语对照表}\label{tab:front-abbr}
-\small
-\renewcommand{\arraystretch}{1.28}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{.49\linewidth}l@{}}
-\toprule
-缩略词 & 英文全称 & 中文释义 \\
-\midrule
-VQA & Visual Question Answering & 视觉问答 \\
-GNN & Graph Neural Network & 图神经网络 \\
-MLP & Multilayer Perceptron & 多层感知机 \\
-AER & Answer Entity Recall & 答案实体召回率 \\
-SER & Support Edge Recall & 支持边召回率 \\
-CER & Complete Evidence Rate & 完整证据率 \\
-GCN & Graph Convolutional Network & 图卷积网络 \\
-TF--IDF & Term Frequency--Inverse Document Frequency & 词频与逆文档频率 \\
-MRR & Mean Reciprocal Rank & 平均倒数排名 \\
-RGB & Red, Green, Blue & 红、绿、蓝三色通道 \\
-MSE & Mean Squared Error & 均方误差 \\
-PSNR & Peak Signal-to-Noise Ratio & 峰值信噪比 \\
-SSIM & Structural Similarity Index & 结构相似性指数 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{tables/frontmatter/abbreviations.tex}
 \end{notation}

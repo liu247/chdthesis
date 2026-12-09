@@ -1,0 +1,15 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{静态不透明度修正在202个验证场景上的时间插值结果}
+  \label{tab:ch5-opacity-results}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+    \toprule
+    模型配置 & PSNR（dB）$\uparrow$ & SSIM$\uparrow$ & RGB MSE（$\times 10^{-3}$）$\downarrow$ & 覆盖率（\%） \\
+    \midrule
+    原生主干 & 26.740 & 0.8076 & 2.935 & 99.955 \\
+    冻结解码模型 & 26.881 & 0.8095 & 2.855 & 99.956 \\
+    加入不透明度修正 & \textbf{27.480} & \textbf{0.8216} & \textbf{2.603} & 99.956 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

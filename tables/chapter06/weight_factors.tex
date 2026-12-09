@@ -1,0 +1,17 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{固定模型下不同响应权重对整图 PSNR 的影响}
+  \label{tab:ch5-weight-factors}
+  \begin{tabular*}{0.83\linewidth}{@{\extracolsep{\fill}}lc@{}}
+    \toprule
+    推理时采用的响应权重 & 较冻结主干的 PSNR 增量（dB） \\
+    \midrule
+    单位权重 & 0.3574 \\
+    仅保留来源相对权重 & 0.3747 \\
+    仅保留基元平均权重 & 0.5629 \\
+    统一取权重上限 & 0.5813 \\
+    原始路由权重 & 0.5808 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

@@ -1,0 +1,174 @@
+% !TeX root = ../../main.tex
+% Layout and node order from MEAD Fig. 2 (Zedong Liu.pptx, slide 4).
+% Coordinates follow the cropped 927 x 404 pt original, measured from its top left.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=.017cm,y=-.017cm,font=\fontsize{8.5}{10}\selectfont,
+  box/.style={draw=meadInk,line width=.6pt},
+  wire/.style={-{Stealth[length=3.2pt,width=2.8pt]},line width=.65pt,draw=meadInk},
+  graphline/.style={wire,draw=meadGraphLine},
+  textline/.style={wire,draw=meadTextLine},
+  title/.style={font=\fontsize{9}{10.7}\selectfont,anchor=west,inner sep=0pt},
+  small/.style={font=\fontsize{7.6}{9.2}\selectfont,align=center,inner sep=0pt},
+  badge/.style={circle,draw=meadInk,line width=.36pt,inner sep=0pt,minimum size=4.3mm,
+    font=\fontsize{7.6}{8.6}\selectfont},
+  vertex/.style={circle,draw=meadGraphLine,line width=.65pt,fill=meadGraph!80,
+    inner sep=0pt,minimum size=4.5mm,font=\fontsize{8}{9}\selectfont},
+  sym/.style={draw=meadInk,line width=.60pt,inner sep=0pt,minimum size=1.75mm}]
+  \definecolor{meadInk}{HTML}{243543}
+  \definecolor{meadGraph}{HTML}{A6CCEE}
+  \definecolor{meadGraphLine}{HTML}{4F79A9}
+  \definecolor{meadText}{HTML}{F8CB56}
+  \definecolor{meadTextLine}{HTML}{B6841D}
+  \definecolor{meadFilter}{HTML}{D9EACB}
+  \definecolor{meadJointLine}{HTML}{528657}
+  \definecolor{meadStepOne}{HTML}{E78D69}
+  \definecolor{meadStepThree}{HTML}{A3C984}
+  \definecolor{meadStepFour}{HTML}{1768C3}
+  \definecolor{meadStepFive}{HTML}{7EC9DD}
+  \definecolor{meadPaper}{HTML}{FFF9EC}
+  \newcommand{\meadPhrase}[1]{{\setlength{\fboxsep}{.4pt}%
+      \colorbox{meadText!56}{\strut\underline{#1}}}}
+
+  % Inputs, encoders, and the two adjacent panels of the original figure.
+  \draw[box,fill=meadGraph!13] (1,1) rectangle (227,196);
+  \draw[box,rounded corners=3.6pt,fill=meadPaper] (3,205) rectangle (229,353);
+  \draw[box,fill=meadGraph!10] (256,1) rectangle (471,203);
+  \draw[box,rounded corners=3.6pt,fill=meadPaper] (258,208) rectangle (469,350);
+  \draw[box] (494,1) rectangle (926,350);
+  \draw[draw=meadInk,dashed,line width=.42pt] (730,5)--(730,345);
+  \node[title] at (13,16) {交通知识子图（示意）};
+  \node[title] at (15,224) {问答文本};
+  \node[title] at (262,16) {（a）语义增强图编码器};
+  \node[title] at (500,16) {（b）跨模态分布对齐};
+  \node[title] at (735,16) {（c）模态增强融合};
+
+  % Constructed illustration, not a test item. Both signs provide route guidance.
+  % Degrees in the displayed graph are 2 for p5, p2 and p1, and 1 for p3 and p4.
+  \foreach \i/\x/\y in {1/24/78,2/47/58,5/71/78,3/24/104,4/71/104}
+    \coordinate (v\i) at (\x,\y);
+  \foreach \from/\to in {1/2,5/2,1/3,5/4}
+    \draw[draw=meadInk,line width=.45pt] (v\from)--(v\to);
+  \foreach \i/\vertexColor in {1/meadGraph,2/meadText,3/meadFilter,4/meadFilter,
+                         5/meadGraph}
+    \filldraw[fill=\vertexColor,draw=meadInk,line width=.38pt] (v\i) circle[radius=3.6];
+  \draw[dashed,draw=meadInk,line width=.4pt] (75,74)--(116,44) (75,108)--(116,121);
+  \draw[box,fill=white] (153,81) circle[radius=54];
+  \foreach \i/\x/\y in {1/120/78,2/153/45,5/186/78,3/129/110,4/177/110}
+    \node[vertex] (p\i) at (\x,\y) {$p_{\i}$};
+  \foreach \from/\to in {1/2,5/2,1/3,5/4}
+    \draw[wire] (p\from)--(p\to);
+  \begin{scope}[every node/.style={small,font=\fontsize{6.25}{7.3}\selectfont,anchor=west}]
+    \node at (10,148) {$p_1$ 固定指路标志};
+    \node at (119,148) {$p_5$ 可变信息标志};
+    \node at (10,167) {$p_3$ 固定方向信息};
+    \node at (119,167) {$p_4$ 动态绕行信息};
+    \node at (10,185) {$p_2$ 路线指引};
+  \end{scope}
+
+  \begin{scope}[every node/.style={small,anchor=west,align=left,font=\fontsize{7.1}{8.7}\selectfont}]
+    \node at (12,267)
+      {事故发生后，哪种标志既能像\\
+       \meadPhrase{固定指路标志}一样指引路线，\\
+       又能更新绕行信息？};
+  \end{scope}
+  \begin{scope}[every node/.style={small,anchor=west,font=\fontsize{6.25}{7.3}\selectfont}]
+    \node at (12,311) {A. 限速标志};
+    \node at (120,311) {B. 限高标志};
+    \node at (12,334) {C. 固定指路标志};
+    \node at (120,334) {D. 可变信息标志};
+  \end{scope}
+  \draw[graphline] (231,113)--(253,113);
+  \draw[textline] (233,281)--(255,281);
+  \node[badge,fill=meadStepOne] at (242,84) {1};
+
+  % Five initial embeddings, their permutation with the masked slot, and graph output.
+  \foreach \i/\y/\fillTone in {1/47/55,2/80/80,3/113/70,4/146/45,5/179/95}{
+    \draw[box,fill=meadGraph!\fillTone] (280,\y-12) rectangle (311,\y+12);
+    \node[small] at (295.5,\y) {$p_{\i}$};}
+  \foreach \v/\y/\fillTone in {5/47/95,2/80/80,3/146/70,4/179/45}{
+    \draw[box,fill=meadGraph!\fillTone] (349,\y-12) rectangle (380,\y+12);
+    \node[small] at (364.5,\y) {$p_{\v}$};}
+  \draw[box,dashed,fill=black!8] (347,101) rectangle (382,125);
+  \node[small] at (364.5,113) {掩码};
+  % Restore the original node indices after the degree-ordered scan.
+  \foreach \i/\y/\fillTone in {1/47/55,2/80/80,3/113/70,4/146/45,5/179/95}{
+    \draw[box,fill=meadGraph!\fillTone] (423,\y-12) rectangle (452,\y+12);
+    \node[small] at (437.5,\y) {$\bm h_{\i}$};}
+  \draw[wire] (314,113)--(346,113);
+  \draw[wire] (384,113)--(419,113);
+  \node[badge,fill=meadText] at (330,84) {2};
+  \node[badge,fill=meadStepThree] at (404,84) {3};
+
+  % MEAD Fig. 2: a candidate statement above the encoder arrow and token strip.
+  \begin{scope}[every node/.style={small,anchor=west,font=\fontsize{7.1}{8.6}\selectfont}]
+    \node at (270,226) {D. 与\meadPhrase{固定指路标志}一样，};
+    \node at (270,249) {\meadPhrase{可变信息标志}能指引路线，};
+    \node at (270,272) {还能更新绕行信息。};
+  \end{scope}
+  \node[badge,fill=meadStepFour,text=white] at (332,293) {\bfseries 4};
+  \draw[draw=meadInk,fill=white,line width=.60pt,line join=round]
+    (360,282)--(371,282)--(371,295)--(378,295)--(365.5,308)--
+    (353,295)--(360,295)--cycle;
+  \foreach \x/\tint in {279/65,314/77,349/94,384/68,419/49}{
+    \draw[draw=meadInk,fill=meadText!\tint,line width=.52pt]
+      (\x,316) rectangle (\x+27,338);
+    \draw[draw=meadInk,line width=.32pt] (\x+3,316)--(\x+3,338);}
+  \draw[graphline] (473,88)--(491,88);
+  \draw[textline] (473,274)--(491,274);
+
+  % Before/after views in each modality. Shapes distinguish regular and marked features.
+  \foreach \cx in {550,679}{
+    \draw[box,fill=meadGraph!17] (\cx,80) circle[radius=44];
+    \draw[box,fill=meadText!14] (\cx,274) circle[radius=44];}
+  \node[small] at (614,37) {图空间};
+  \node[small] at (614,322) {文本空间};
+  \foreach \x/\y in {530/61,548/57,519/84,532/101,568/100,
+                      659/61,678/57,650/83,677/84,698/66,662/101,700/99}
+    \node[sym,fill=meadGraph] at (\x,\y) {};
+  \foreach \x/\y in {552/88,574/68}{
+    \draw[dashed,draw=meadInk,line width=.55pt] (\x,\y) circle[radius=10.8];
+    \node[sym,regular polygon,regular polygon sides=5,fill=meadGraph] at (\x,\y) {};}
+  \foreach \x/\y in {528/263,539/278,542/250,564/257,567/272,556/290,
+                      657/264,668/279,680/249,697/257,697/273,686/289,666/296,703/288}
+    \node[sym,circle,fill=meadText] at (\x,\y) {};
+  \foreach \x/\y in {534/295,575/285}{
+    \draw[dashed,draw=meadInk,line width=.55pt] (\x,\y) circle[radius=10.8];
+    \node[sym,star,star points=5,star point ratio=1.7,fill=meadText] at (\x,\y) {};}
+  \draw[box,fill=meadFilter] (547,164) rectangle (655,202);
+  \node at (601,183) {特征去噪};
+  \draw[graphline] (567,122)--(588,162);
+  \draw[graphline] (626,162)--(663,122);
+  \draw[textline] (563,231)--(589,204);
+  \draw[textline] (627,204)--(664,231);
+  \node[badge,fill=meadStepFive] at (514,184) {5};
+
+  % The two opposite directions meet at the joint representation as in the original.
+  \node[small] at (846,46) {$\bm y_{\mathrm{TA}}=\bm C_{\mathrm{t}}\bm h_k+
+                                      \bm D_{\mathrm{t}}\bm x_{\mathrm{t}}$};
+  \draw[box,fill=meadText!14] (797,62) rectangle (900,98);
+  \node at (848,80) {TA-SSM};
+  \draw[box,fill=meadGraph!16] (797,266) rectangle (900,302);
+  \node at (848,284) {GA-SSM};
+  \node[small] at (846,328) {$\bm y_{\mathrm{GA}}=\bm C_{\mathrm{g}}\bm h_k+
+                                      \bm D_{\mathrm{g}}\bm x_{\mathrm{g}}$};
+  \draw[textline] (740,84)--(789,84);
+  \draw[graphline] (750,144)--(788,106);
+  \draw[textline] (750,232)--(788,264);
+  \draw[graphline] (740,284)--(789,284);
+  \draw[box,fill=meadFilter!20] (848,181) circle[radius=30];
+  \foreach \x/\y in {838/168,855/168,870/182,842/187}
+    \node[sym,fill=meadGraph] at (\x,\y) {};
+  \foreach \x/\y in {834/196,848/182,858/196}
+    \node[sym,circle,fill=meadText] at (\x,\y) {};
+  \draw[wire,draw=meadJointLine] (848,101)--(848,148);
+  \draw[wire,draw=meadJointLine] (848,263)--(848,214);
+
+  \draw[box] (1,362) rectangle (926,404);
+  \foreach \x/\idx/\fillTone/\stepLabel in
+    {23/1/meadStepOne/节点嵌入,185/2/meadText/节点重排与掩码,
+     398/3/meadStepThree/图编码,561/4/meadStepFour/文本编码,
+     724/5/meadStepFive/去噪与对齐}{
+    \node[badge,fill=\fillTone] at (\x,383) {\ifnum\idx=4\relax\color{white}\bfseries\fi\idx};
+    \node[anchor=west,inner sep=0] at (\x+15,383) {\stepLabel};}
+\end{tikzpicture}%
+}

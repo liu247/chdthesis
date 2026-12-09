@@ -29,31 +29,7 @@
 
 为明确事故知识图谱的描述对象，本文将具有独立标识、能够作为关系连接端点的对象统称为实体，包括具体对象、类别概念和属性值三类。其中，具体对象对应某起事故、某个地点或某次局部阻断事件；类别概念对应天气、设施、参与者等共享类别；属性值对应温度、时间等字段的具体取值。本文将属性值作为客体节点参与图连接，实体类型的划分见表~\ref{tab:ch2-entity-types}。
 
-\begingroup
-\small
-\begin{longtable}{@{}p{0.15\linewidth}p{0.36\linewidth}p{0.41\linewidth}@{}}
-\caption{交通事故知识图谱中的实体类型}\label{tab:ch2-entity-types}\\
-\toprule
-所属类别 & 实体类型 & 所指对象或内容 \\
-\midrule
-\endfirsthead
-\toprule
-所属类别 & 实体类型 & 所指对象或内容 \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-具体对象 & 事故 & 单条事故记录 \\
-具体对象 & 城市、县、街道、公路 & 事故涉及的地理位置 \\
-具体对象 & 局部阻断事件 & 事故中的局部阻断情况 \\
-类别概念 & 天气、昼夜、时段、能见度档位 & 事故所处的环境与时段 \\
-类别概念 & 交通影响等级 & 交通运行受影响的程度 \\
-类别概念 & 设施类别 & 事故邻近的道路设施类别 \\
-类别概念 & 通行方向、参与者类别、受影响部位 & 事故描述中的交通要素类别 \\
-类别概念 & 阻断状态、交通运行状态 & 事故相关的交通状态 \\
-属性值 & 按来源字段区分的属性值 & 原始字段的具体取值 \\
-\end{longtable}
-\endgroup
+\input{tables/chapter02/entity_types.tex}
 
 对于结构化字段，本文依据字段含义识别实体类型并读取相应名称或取值\cite{zhangxin2026traffic}。具体而言，事故使用原始编号，地点与类别字段提取对应实体；数值、时间等字段的原始取值形成属性值节点，并记录字段名称及计量单位。属性值节点以字段名称和原始取值共同标识，因此温度与湿度中的相同数值分别保存。对于设施字段，则保留其布尔值，并在取值为真时识别对应的设施类别。
 
@@ -61,48 +37,22 @@
 
 将两类来源中的实体汇总，得到第 $i$ 条事故记录的实体集合：
 \begin{equation}
-\mathcal{M}_i=\{m_{ij}\}_{j=1}^{n_i},
+\mathcal{M}_i=\{m_{i,j}\}_{j=1}^{n_i},
 \label{eq:ch2-entity-mentions}
 \end{equation}
-其中，$m_{ij}$ 为第 $i$ 条记录中提取的第 $j$ 个实体，$\mathcal{M}_i$ 为该记录的实体集合，$n_i$ 为实体数量。实体类型用于说明实体所属的语义类别，来源信息用于记录其在原始数据中的出处。
+其中，$m_{i,j}$ 为第 $i$ 条记录中提取的第 $j$ 个实体，$\mathcal{M}_i$ 为该记录的实体集合，$n_i$ 为实体数量。实体类型用于说明实体所属的语义类别，来源信息用于记录其在原始数据中的出处。
 
 \paragraph{语义关系提取}
 
 在完成实体识别后，本文结合字段含义和文本语境，确定实体之间的语义关系。关系由主体指向客体，其类型表示两者之间的联系含义。各类关系对应的主体与客体类型见表~\ref{tab:ch2-relation-types}。
 
-\begingroup
-\small
-\begin{longtable}{@{}p{0.34\linewidth}p{0.18\linewidth}p{0.40\linewidth}@{}}
-\caption{交通事故知识图谱中的关系分类及连接对象}\label{tab:ch2-relation-types}\\
-\toprule
-关系类别 & 主体类型 & 客体类型 \\
-\midrule
-\endfirsthead
-\toprule
-关系类别 & 主体类型 & 客体类型 \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-事故空间定位关系 & 事故 & 城市、县、街道、公路 \\
-事故环境与时间关系 & 事故 & 天气、昼夜、时段、能见度档位 \\
-道路设施邻近关系 & 事故 & 设施类别 \\
-道路通行方向关系 & 事故 & 通行方向 \\
-事故参与关系 & 事故 & 参与者类别 \\
-交通运行状态关系 & 事故 & 交通运行状态 \\
-交通影响分级关系 & 事故 & 交通影响等级 \\
-局部事件包含关系 & 事故 & 局部阻断事件 \\
-受影响部位关联关系 & 局部阻断事件 & 受影响部位 \\
-局部事件状态关系 & 局部阻断事件 & 阻断状态 \\
-事故属性取值关系 & 事故 & 按来源字段区分的属性值 \\
-\end{longtable}
-\endgroup
+\input{tables/chapter02/relation_types.tex}
 
 同一实体可以参与多项关系。针对这类重叠关系，CasRel 在给定主体后识别各关系对应的客体，TPLinker 则在每种关系下匹配实体两端的文本边界\cite{kgCascade,kgTokenPair}。按三元组是否在训练中出现过分别评测时，模型在已见事实上的表现优于未见三元组\cite{kgTripleGeneral}。
 
 本章以事故字段或描述原句为关系判定依据。对于结构化字段，字段名称和取值分别确定关系类型与客体，设施字段取值为真时建立相应的邻近关系。对于事故描述，先依据实体类型确定可能的关系，再依据局部表述确定关系两端的实体。例如，描述中出现左侧车道阻断时，将这一次阻断记为隶属该事故的局部事件，由该事件分别指向受影响的车道和阻断状态。
 
-根据上述提取方式，设 $m_h$ 与 $m_t$ 分别为主体实体和客体实体，$r\in\mathcal{R}$ 为待判定的关系类型，$\mathcal{R}$ 为预定义的关系类型集合。两实体之间的关系判定表示为：
+根据上述提取方式，设 $m_h$ 与 $m_t$ 分别为主体实体和客体实体，$r\in\mathcal{R}_{\mathrm{rel}}$ 为待判定的关系类型，$\mathcal{R}_{\mathrm{rel}}$ 为预定义的关系类型集合。两实体之间的关系判定表示为：
 \begin{equation}
 \delta_r(m_h,m_t)=
 \begin{cases}
@@ -119,10 +69,10 @@
 
 为区分同名实体，本文以行政区划限定地理实体的比较范围，以字段名称区分属性值，并结合所属事故与文本位置识别局部事件。随后，统一实体名称的大小写和固定同义写法，属性值与事故标识保留原值。将处理后的名称或取值记为 $\bar{x}(m)$，并结合实体类型与所属范围，得到实体 $m$ 的身份信息：
 \begin{equation}
-\iota(m)=\bigl(\tau(m),\sigma(m),\bar{x}(m)\bigr),
+\iota(m)=\bigl(\tau(m),\operatorname{scope}(m),\bar{x}(m)\bigr),
 \label{eq:ch2-entity-identity}
 \end{equation}
-其中，$\iota(m)$ 为实体 $m$ 的身份信息，$\tau(m)$ 为实体类型，$\sigma(m)$ 为上述类型对应的范围信息。
+其中，$\iota(m)$ 为实体 $m$ 的身份信息，$\tau(m)$ 为实体类型，$\operatorname{scope}(m)$ 为上述类型对应的范围信息。
 
 当两个实体的类型、范围及处理后的名称或取值均一致时，将其合并为同一节点。设 $m_u$ 与 $m_v$ 为任意两个实体，$\pi(m)$ 表示实体 $m$ 对应的统一节点，则合并条件为：
 \begin{equation}
@@ -141,33 +91,33 @@
 \left\{
 \bigl(\pi(\alpha_i),r,\pi(m)\bigr)
 \;\middle|\;
-m\in\mathcal{M}_i,\ r\in\mathcal{R},\ \delta_r(\alpha_i,m)=1
+m\in\mathcal{M}_i,\ r\in\mathcal{R}_{\mathrm{rel}},\ \delta_r(\alpha_i,m)=1
 \right\},
 \end{equation}
 其中，$\mathcal{T}_{\mathrm{dir}}$ 为事故与相应实体直接连接形成的三元组集合，$N$ 为事故记录数，$m$ 为从第 $i$ 条记录中提取的实体。条件 $\delta_r(\alpha_i,m)=1$ 表示事故实体 $\alpha_i$ 与实体 $m$ 之间存在已提取的关系 $r$。
 
 对于已识别的局部阻断事件，为保留受影响部位与阻断状态的对应关系，本文以局部事件节点为中心，将其与所属事故、受影响部位及阻断状态分别连接。第 $i$ 起事故中第 $j$ 处阻断表述对应的三元组集合为：
 \begin{equation}
-\mathcal{T}_{ij}^{\mathrm{B}}
+\mathcal{T}_{i,j}^{\mathrm{B}}
 =\left\{
-(a_i,r_{\mathrm{event}},b_{ij}),
-(b_{ij},r_{\mathrm{part}},p_{ij}),
-(b_{ij},r_{\mathrm{state}},s_{ij})
+(a_i,r_{\mathrm{event}},b_{i,j}),
+(b_{i,j},r_{\mathrm{part}},p_{i,j}),
+(b_{i,j},r_{\mathrm{state}},s_{i,j})
 \right\},
 \end{equation}
-其中，$\mathcal{T}_{ij}^{\mathrm{B}}$ 为该局部事件的三元组集合，$a_i=\pi(\alpha_i)$ 为事故节点，$b_{ij}$ 为局部事件节点，$p_{ij}$ 与 $s_{ij}$ 分别为受影响部位节点和阻断状态节点。三个三元组依次表示事故包含该局部事件、该事件涉及的部位以及该事件对应的状态，关系类型分别记为 $r_{\mathrm{event}}$、$r_{\mathrm{part}}$ 和 $r_{\mathrm{state}}$。
+其中，$\mathcal{T}_{i,j}^{\mathrm{B}}$ 为该局部事件的三元组集合，$a_i=\pi(\alpha_i)$ 为事故节点，$b_{i,j}$ 为局部事件节点，$p_{i,j}$ 与 $s_{i,j}$ 分别为受影响部位节点和阻断状态节点。三个三元组依次表示事故包含该局部事件、该事件涉及的部位以及该事件对应的状态，关系类型分别记为 $r_{\mathrm{event}}$、$r_{\mathrm{part}}$ 和 $r_{\mathrm{state}}$。
 
 最后，将各条记录生成的三元组合并，并去除主体、关系类型和客体均相同的重复三元组，得到交通事故知识图谱：
 \begin{equation}
 \begin{aligned}
 \mathcal{T}_{\mathrm{F}}
 &=\mathcal{T}_{\mathrm{dir}}\cup
-\bigcup_{i,j}\mathcal{T}_{ij}^{\mathrm{B}},\\
+\bigcup_{i,j}\mathcal{T}_{i,j}^{\mathrm{B}},\\
 \mathcal{G}_{\mathrm{F}}
-&=(\mathcal{V}_{\mathrm{F}},\mathcal{R},\mathcal{T}_{\mathrm{F}},\mathcal{X}),
+&=(\mathcal{V}_{\mathrm{F}},\mathcal{R}_{\mathrm{rel}},\mathcal{T}_{\mathrm{F}},\mathcal{X}),
 \end{aligned}
 \end{equation}
-其中，$\mathcal{G}_{\mathrm{F}}$ 为构建的知识图谱，$\mathcal{T}_{\mathrm{F}}$ 为合并后的三元组集合，$\mathcal{V}_{\mathrm{F}}$ 与 $\mathcal{R}$ 分别为节点集合和关系类型集合。$\mathcal{X}$ 保存节点对应的原始属性与描述文本，计量单位及文本依据通过事故标识关联至源记录。
+其中，$\mathcal{G}_{\mathrm{F}}$ 为构建的知识图谱，$\mathcal{T}_{\mathrm{F}}$ 为合并后的三元组集合，$\mathcal{V}_{\mathrm{F}}$ 与 $\mathcal{R}_{\mathrm{rel}}$ 分别为节点集合和关系类型集合。$\mathcal{X}$ 保存节点对应的原始属性与描述文本，计量单位及文本依据通过事故标识关联至源记录。
 
 
 \subsection{交通事故问答样本构建}
@@ -182,57 +132,13 @@ m\in\mathcal{M}_i,\ r\in\mathcal{R},\ \delta_r(\alpha_i,m)=1
 
 构建的事故知识图谱包含 $71\,223$ 个节点和 $482\,073$ 条三元组，共有38种关系类型，按语义归纳为11类。各类实体与三元组的数量见表~\ref{tab:ch2-kg-statistics}。
 
-\begin{table}[htbp]
-  \centering
-  \caption{交通事故知识图谱的实体与关系构成}
-  \label{tab:ch2-kg-statistics}
-  \fontsize{10.5bp}{13.65bp}\selectfont
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlr@{}}
-    \toprule
-    实体类别 & 实体数量 & 关系类别 & 三元组数量 \\
-    \midrule
-    事故 & 16\,618 & 事故空间定位关系 & 62\,011 \\
-    地理位置 & 1\,043 & 事故环境与时间关系 & 65\,410 \\
-    局部阻断事件 & 11\,873 & 道路设施邻近关系 & 3\,697 \\
-    环境与时段 & 16 & 道路通行方向关系 & 10\,253 \\
-    交通影响等级 & 4 & 事故参与关系 & 19 \\
-    道路设施类别 & 5 & 交通运行状态关系 & 631 \\
-    通行方向 & 5 & 交通影响分级关系 & 16\,618 \\
-    参与者类别 & 5 & 局部事件包含关系 & 11\,873 \\
-    受影响部位 & 9 & 受影响部位关联关系 & 11\,873 \\
-    阻断与运行状态 & 4 & 局部事件状态关系 & 11\,873 \\
-    属性值 & 41\,641 & 事故属性取值关系 & 287\,815 \\
-    \midrule
-    合计 & 71\,223 & 合计 & 482\,073 \\
-    \bottomrule
-  \end{tabular*}
-\end{table}
+\input{tables/chapter02/kg_statistics.tex}
 
 在上述知识图谱上，本文围绕事故时空信息、气象条件、道路设施、通行状态及关联事故等27类内容构建 $5\,600$ 条问答。每条样本保留问题与标准答案、相关原始记录、支持三元组和查询链路。问答数据按 $7:3$ 划分为训练集和测试集，分别包含 $3\,920$ 题和 $1\,680$ 题，样本构成如表~\ref{tab:ch2-data} 所示。
 
 问题按查询链路分为一至四跳。一跳问题查询事故的直接属性，二跳问题通过局部事件查询部位或状态，或通过共享街道查找其他事故。继续读取关联事故的属性形成三跳问题，经过该事故的局部事件查询部位或状态则形成四跳问题。
 
-\begin{table}[htbp]
-  \centering
-  \caption{交通事故知识问答数据集划分及样本数量}
-  \label{tab:ch2-data}
-  \fontsize{10.5bp}{13.65bp}\selectfont
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
-    \toprule
-    统计项 & 训练集 & 测试集 & 合计 \\
-    \midrule
-    一跳问答数 & 1\,401 & 518 & 1\,919 \\
-    二跳问答数 & 342 & 117 & 459 \\
-    三跳问答数 & 2\,142 & 1\,025 & 3\,167 \\
-    四跳问答数 & 35 & 20 & 55 \\
-    \midrule
-    单答案问答数 & 2\,595 & 1\,227 & 3\,822 \\
-    多答案问答数 & 1\,325 & 453 & 1\,778 \\
-    \midrule
-    问答总数 & 3\,920 & 1\,680 & 5\,600 \\
-    \bottomrule
-  \end{tabular*}
-\end{table}
+\input{tables/chapter02/accident_qa_dataset.tex}
 \FloatBarrier
 
 \section{交通法规三元组语料库构建}
@@ -246,7 +152,7 @@ m\in\mathcal{M}_i,\ r\in\mathcal{R},\ \delta_r(\alpha_i,m)=1
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/chapter04/catk_triple_corpus_zh.png}
+  \includegraphics[width=\linewidth]{figures/chapter02/catk_triple_corpus_zh.png}
   \caption{交通法规三元组语料库构建流程}
   \label{fig:ch4-rule-build}
 \end{figure}
@@ -274,23 +180,7 @@ m\in\mathcal{M}_i,\ r\in\mathcal{R},\ \delta_r(\alpha_i,m)=1
 
 以规则库中的人行横道通行规定为例，“机动车通过人行横道时”通过“应当”连接到“减速行驶”。另一条规则要求“停车让行”，其主体为“机动车通过人行横道并遇见行人正在通过人行横道时”。两条边的关系同为“应当”，车辆和道路设施也相同，区分它们的是“行人正在通过”这一条件。如果将两条规则的主体都简化为机动车，同一主体就同时连接到减速和停车，无法判断两项要求分别适用于何种情形。保留条件后，对具体画面选择规则时，除了辨认车辆前方是否有人行横道，还要确认行人是否正在横过道路。
 
-\begin{table}[htbp]
-\centering
-\caption{不同适用条件下的交通规则三元组实例}
-\label{tab:ch4-rule-examples}
-\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
-\toprule
-主体 & 关系 & 行为或对象 \\
-\midrule
-达到报废标准的机动车 & 应当 & 注销登记 \\
-达到报废标准的机动车 & 不得 & 上道路行驶 \\
-过度疲劳的驾驶人 & 不得 & 驾驶机动车 \\
-交通信号灯损毁时道路管理部门 & 应当 & 设置警示标志并及时修复 \\
-交通信号灯损毁时公安机关交通管理部门 & 应当 & 疏导交通 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{tables/chapter02/rule_examples.tex}
 
 \subsection{三元组校验与语料统计}
 
@@ -300,25 +190,7 @@ m\in\mathcal{M}_i,\ r\in\mathcal{R},\ \delta_r(\alpha_i,m)=1
 
 同一行为限制也可能从不同对象出发进行表述。例如，库中既有“拖拉机—不得—进入高速公路”，也有“高速公路—禁止—拖拉机通行”。前者指明这类车辆不得进入哪种道路，后者指明这类道路限制何种车辆通行。两项记录的主体与关系字段均不同，统计时各计一条。因而，表中计数反映图谱保留的有向规则条数，同一通行限制可以对应其中多条。
 
-\begin{table}[htbp]
-\centering
-\caption{交通规则三元组的关系分布}
-\label{tab:ch4-rule-predicates}
-\small
-\begin{tabular*}{.77\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-关系表述 & 规则数 & 占比（\%） \\
-\midrule
-应当 & 309 & 41.7 \\
-不得 & 187 & 25.2 \\
-处罚 & 168 & 22.7 \\
-可以 & 53 & 7.2 \\
-其余八种关系 & 24 & 3.2 \\
-\midrule
-合计 & 741 & 100.0 \\
-\bottomrule
-\end{tabular*}
-\end{table}
+\input{tables/chapter02/rule_predicates.tex}
 
 “应当”和“不得”合计占 $66.9\%$，分别对应必须履行的义务与受到禁止的行为。“处罚”连接的是特定行为及其处理结果。三类关系可以涉及同一车辆，回答事前如何通行与事后如何处置时，所需规则却不同。为区分这些提问，检索以完整三元组为匹配单位。
 

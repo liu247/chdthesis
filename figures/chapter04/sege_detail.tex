@@ -1,0 +1,58 @@
+% !TeX root = ../../main.tex
+% MEAD graph.pdf, preserving the two banks of embeddings and both scan branches.
+\resizebox{.62\linewidth}{!}{%
+\begin{tikzpicture}[x=.03cm,y=-.03cm,font=\songti\fontsize{11.7}{13}\selectfont,
+    edge/.style={draw=scanInk,line width=.65pt},
+    arr/.style={edge,-{Stealth[length=3.7pt,width=3.2pt]}},
+    cell/.style={draw=scanInk,line width=.55pt,inner sep=1pt,align=center},
+    label/.style={align=center,inner sep=0pt}]
+  \definecolor{scanInk}{HTML}{204D65}
+  \definecolor{scanBlue}{HTML}{89C4F8}
+  \definecolor{scanPale}{HTML}{A6C9E6}
+  \definecolor{scanMask}{HTML}{A7ADAE}
+
+  \foreach \y/\t/\tone in {21/$p_5$/70,54/$p_2$/50,87/掩码/0,120/$p_3$/75,153/$p_4$/22}{
+    \ifnum\tone=0 \colorlet{cubeFace}{scanMask}\else\colorlet{cubeFace}{scanBlue!\tone}\fi
+    \draw[edge,fill=cubeFace!80!white] (15,\y-6)--(23,\y-13)--(51,\y-13)--(43,\y-6)--cycle;
+    \draw[edge,fill=cubeFace!80!black] (43,\y-6)--(51,\y-13)--(51,\y+11)--(43,\y+18)--cycle;
+    \draw[edge,fill=cubeFace] (15,\y-6) rectangle (43,\y+18);
+    \node[label,font=\songti\fontsize{10.2}{11.2}\selectfont] at (29,\y+6) {\t};
+  }
+  \node[label] at (34,188) {掩码节点嵌入};
+
+  \draw[edge,fill=scanBlue] (89,45)--(119,35)--(119,135)--(89,125)--cycle;
+  \node[label] at (105,85) {图\\神\\经\\网\\络};
+  \foreach \x/\y in {168/46,168/134,387/84}{
+    \draw[edge,fill=scanBlue] (\x-15,\y-19)--(\x+15,\y-34)--(\x+15,\y+34)--(\x-15,\y+19)--cycle;
+    \node[label] at (\x+1,\y) {线\\性\\层};
+  }
+  \draw[edge,fill=scanBlue] (200,15) rectangle (234,77);
+  \node[label] at (217,46) {卷\\积\\层};
+  \draw[edge,fill=scanBlue] (289,-4) rectangle (323,96);
+  \node[label] at (306,46) {状\\态\\空\\间\\模\\型};
+
+  \node[circle,fill=scanPale,minimum size=.70cm,inner sep=0pt] (s1) at (260,46) {$\sigma$};
+  \node[circle,fill=scanPale,minimum size=.70cm,inner sep=0pt] (s2) at (260,134) {$\sigma$};
+  \node[circle,fill=scanBlue,minimum size=.60cm,inner sep=0pt] (prod) at (344,85) {$\times$};
+  \draw[arr] (51,87)--(89,87);
+  \draw[edge] (119,85)--(136,85);
+  \draw[arr] (136,85)|-(153,46);
+  \draw[arr] (136,85)|-(153,134);
+  \draw[arr] (183,46)--(200,46);
+  \draw[arr] (234,46)--(s1.west);
+  \draw[arr] (s1.east)--(289,46);
+  \draw[arr] (323,46)-|(prod.north);
+  \draw[arr] (183,134)--(s2.west);
+  \draw[arr] (s2.east)-|(prod.south);
+  \draw[arr] (prod.east)--(372,85);
+  \draw[arr] (402,85)--(438,85);
+
+  \foreach \y/\shade in {22/78,55/43,88/67,121/32,154/92}{
+    \ifnum\y=55 \tikzset{outcell/.style={edge,dashed}}\else\tikzset{outcell/.style={edge}}\fi
+    \ifnum\y=154 \colorlet{outfill}{scanBlue!65!scanInk}\else\colorlet{outfill}{scanBlue!\shade}\fi
+    \draw[outcell,fill=outfill] (439,\y-11) rectangle (468,\y+12);
+    \draw[outcell] (443,\y-11)--(443,\y+12) (464,\y-11)--(464,\y+12);
+  }
+  \node[label] at (453,188) {语义增强节点嵌入};
+\end{tikzpicture}%
+}
