@@ -1,0 +1,21 @@
+% !TeX root = ../../main.tex
+\begin{tikzpicture}[
+    font=\small,
+    fact/.style={draw, rounded corners=2pt, minimum height=0.65cm, inner xsep=7pt},
+    edge/.style={-{Stealth[length=4pt,width=4pt]}, line width=0.55pt, draw=black!70},
+    tag/.style={fill=white, inner sep=1pt, font=\footnotesize}
+  ]
+  \node[fact, fill=black!5] (street) at (0,0) {I-95};
+  \node[fact, fill=blue!6, draw=blue!55!black] (accA) at (3.1,0.8) {A-5691424};
+  \node[fact, fill=orange!8, draw=orange!65!black] (accB) at (3.1,-0.8) {A-5396309};
+  \node[fact, fill=blue!6, draw=blue!55!black] (eventA) at (7,0.8) {阻断事件甲};
+  \node[fact, fill=orange!8, draw=orange!65!black] (eventB) at (7,-0.8) {阻断事件乙};
+  \node[fact, fill=blue!6, draw=blue!55!black] (partA) at (10.9,0.8) {左车道};
+  \node[fact, fill=orange!8, draw=orange!65!black] (partB) at (10.9,-0.8) {右路肩};
+  \draw[edge] (accA.west) -- node[tag, sloped] {同城街道} (street.22);
+  \draw[edge] (accB.west) -- node[tag, sloped] {同城街道} (street.-22);
+  \draw[edge] (accA) -- node[tag] {包含事件} (eventA);
+  \draw[edge] (accB) -- node[tag] {包含事件} (eventB);
+  \draw[edge] (eventA) -- node[tag] {受影响部位} (partA);
+  \draw[edge] (eventB) -- node[tag] {受影响部位} (partB);
+\end{tikzpicture}%

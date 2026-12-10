@@ -1,23 +1,23 @@
 % !TeX root = ../../main.tex
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
-  \caption{不同方法在交通事故单答案选择题上的预测准确率}
+  \caption{不同方法在交通事故问答评测中的预测准确率}
   \label{tab:ch4-mead-main}
   \begin{tabular}{llc}\toprule
   知识输入 & 方法 & 测试集准确率（\%） \\\midrule
-  无图谱 & Qwen2.5-3B & 29.75 \\
-         & Qwen2.5-7B & 待测 \\
-         & Llama3-3B & 待测 \\
-         & Llama3-8B & 待测 \\\midrule
-  交通事故知识图谱 & ConSeqNet & 待测 \\
-         & RN & 待测 \\
-         & MHGRN & 待测 \\
-         & QA-GNN & 待测 \\
-         & SAFE & 待测 \\
-         & GreaseLM & 待测 \\
-         & QAT & 待测 \\
-         & FIT & 待测 \\
-         & GRT & 待测 \\\midrule
-  交通事故知识图谱 & 本章方法（MEAD） & 待测 \\\bottomrule
+  无图谱 & Qwen2.5-3B\cite{ch4qwen25} & 29.75 \\
+         & Qwen2.5-7B\cite{ch4qwen25} & 30.21 \\
+         & Llama 3.2-3B\cite{ch4llama32model} & 28.88 \\
+         & Llama 3-8B\cite{ch4llama3} & 30.52 \\\midrule
+  交通事故知识图谱 & ConSeqNet\cite{ch4conseqnet} & 86.53 \\
+         & RN\cite{ch4relationnetwork} & 87.02 \\
+         & MHGRN\cite{txtmhgrn} & 89.15 \\
+         & QA-GNN\cite{ch3qagnn} & 91.48 \\
+         & SAFE\cite{ch4safe} & 92.07 \\
+         & GreaseLM\cite{introZhang2022Grease} & 92.25 \\
+         & QAT\cite{ch4qat} & 93.12 \\
+         & FIT\cite{ch4fits} & 93.67 \\
+         & GRT\cite{ch4grt} & 94.23 \\\midrule
+  交通事故知识图谱 & 本章方法 & 98.73 \\\bottomrule
   \end{tabular}
 \end{table}%

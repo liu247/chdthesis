@@ -1,40 +1,51 @@
-% 交通验证集实测值按编码器分别写入 mead_gcn.csv、mead_gat.csv、mead_sege.csv。
-% 每个文件的列名为 dimension,unmasked,masked，后两列均以百分数表示。
+% !TeX root = ../../main.tex
+% Figure 4.5 uses the author-supplied scores stored in the three CSV files.
 \begingroup
-\def\meadplotsource{figures/chapter03}
+\definecolor{encoderBlue}{HTML}{5794CB}
+\definecolor{encoderOrange}{HTML}{E78037}
 \newcommand{\meadencoderpanel}[1]{%
-  \IfFileExists{\meadplotsource/mead_#1.csv}{%
-    \addplot[blue!70!black,thick,mark=*,mark size=1.3pt]
-      table[x=dimension,y=unmasked,col sep=comma]{\meadplotsource/mead_#1.csv};
-    \addplot[orange!75!black,thick,dashed,mark=square*,mark size=1.3pt]
-      table[x=dimension,y=masked,col sep=comma]{\meadplotsource/mead_#1.csv};
-  }{\node[text=black!48,font=\small] at (rel axis cs:0.5,0.54) {待测};}%
+  \addplot[ybar,/pgf/bar shift=0pt,fill=encoderBlue,draw=none,point meta=y,
+    nodes near coords,
+    nodes near coords style={xshift=-.7pt,yshift=.6pt,text=encoderBlue!40!black}]
+    table[x expr={\coordindex-.185},y=unmasked,col sep=comma]{figures/chapter04/mead_#1.csv};
+  \addplot[ybar,/pgf/bar shift=0pt,fill=encoderOrange,draw=none,point meta=y,
+    visualization depends on={
+      max(.6,5.45-2.42*(\thisrow{masked}-\thisrow{unmasked})) \as \encoderlabelshift},
+    nodes near coords,
+    nodes near coords style={yshift=\encoderlabelshift pt,text=encoderOrange!53!black}]
+    table[x expr={\coordindex+.185},y=masked,col sep=comma]{figures/chapter04/mead_#1.csv};
 }
 \begin{tikzpicture}[font=\footnotesize]
   \begin{groupplot}[
       group style={group size=3 by 1,horizontal sep=4mm,
         ylabels at=edge left,yticklabels at=edge left},
-      width=.279\linewidth,height=28mm,scale only axis,
-      xmin=80,xmax=945,ymin=0,ymax=100,
-      xtick={128,256,512,768,896},ytick={0,25,50,75,100},
+      width=.286\linewidth,height=34mm,scale only axis,
+      xmin=-.62,xmax=4.62,ymin=65,ymax=105,
+      xtick={0,1,2,3,4},xticklabels={128,256,512,768,896},
+      ytick={65,70,75,80,85,90,95,100},
       scaled ticks=false,tick align=outside,major tick length=2pt,
-      tick label style={font=\scriptsize},title style={font=\footnotesize},
-      axis line style={black!60},ymajorgrids,grid style={black!12},
-      ylabel={验证集准确率（\%）},
+      tick label style={font=\scriptsize},
+      title style={font=\footnotesize,yshift=.8pt},
+      axis lines=left,axis line style={-{Stealth[length=4pt,width=2pt]},black!62},
+      ymajorgrids=false,
+      /pgf/bar width=7.4pt,
+      ylabel={准确率（\%）},
+      every node near coord/.append style={
+        font=\fontsize{6.1}{7}\selectfont,anchor=south,inner sep=0pt,
+        /pgf/number format/fixed,/pgf/number format/fixed zerofill,
+        /pgf/number format/precision=2},
     ]
     \nextgroupplot[title={(a) GCN}]
     \meadencoderpanel{gcn}
-    \nextgroupplot[title={(b) GAT},xlabel={节点嵌入维度}]
+    \nextgroupplot[title={(b) GAT},xlabel={节点嵌入维度 $d$}]
     \meadencoderpanel{gat}
     \nextgroupplot[title={(c) SEGE}]
     \meadencoderpanel{sege}
   \end{groupplot}
   \coordinate (legendcenter) at ([yshift=11mm]group c2r1.north);
-  \draw[blue!70!black,thick] ([xshift=-31mm]legendcenter) -- ++(8mm,0);
-  \fill[blue!70!black] ([xshift=-27mm]legendcenter) circle (1.35pt);
-  \node[anchor=west] at ([xshift=-22mm]legendcenter) {无节点掩码};
-  \draw[orange!75!black,thick,dashed] ([xshift=1mm]legendcenter) -- ++(8mm,0);
-  \fill[orange!75!black] ([xshift=5mm,yshift=-1.35pt]legendcenter) ++(-1.35pt,0) rectangle ++(2.7pt,2.7pt);
-  \node[anchor=west] at ([xshift=10mm]legendcenter) {有节点掩码};
+  \node[anchor=east,inner sep=0pt] at ([xshift=-4mm]legendcenter)
+    {\textcolor{encoderBlue}{\rule{2.4mm}{2.4mm}}\hspace{1.15mm}无节点掩码};
+  \node[anchor=west,inner sep=0pt] at ([xshift=4mm]legendcenter)
+    {\textcolor{encoderOrange}{\rule{2.4mm}{2.4mm}}\hspace{1.15mm}有节点掩码};
 \end{tikzpicture}
 \endgroup
