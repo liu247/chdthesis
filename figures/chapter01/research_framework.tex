@@ -79,11 +79,22 @@
         localresult/.style={font=\fontsize{9.05bp}{11bp}\selectfont},
         objective/.style={font=\fontsize{9.65bp}{12bp}\selectfont},
         bridge/.style={text=frameline,font=\fontsize{8.5bp}{10.5bp}\selectfont}]
-      % Preliminary analysis, pairing the four research areas with their gaps.
+      % Review of the data and methods, followed by the four method gaps.
       \draw[box,fill=frameblue] (0,0) rectangle (1.15,-2.64);
       \node[rail] at (.575,-1.32) {现状\\分析};
-      \fwoverview{1.23}{国内外相关研究现状}
-        {知识图谱\\问答}{知识图谱\\增强文本\\问答}{知识图谱\\增强视频\\问答}{图增强\\交通动态\\场景重建}
+      \begin{scope}[shift={(1.23,0)}]
+        \draw[box,fill=framegreen] (0,0) rectangle (6.45,-.64);
+        \node[coltitle] at (3.225,-.32) {国内外相关研究现状};
+        \draw[box] (0,-.70) rectangle (6.45,-2.64);
+        \draw[box] (.13,-.83) rectangle (6.18,-1.25);
+        \node[overtext] at (3.155,-1.04) {交通数据集与知识语料};
+        \foreach \offset/\content in {0/{知识图谱\\问答},1.58/{知识图谱\\增强文本\\问答},
+          3.16/{知识图谱\\增强视频\\问答},4.74/{图增强\\交通动态\\场景重建}}{
+          \begin{scope}[shift={(\offset,0)}]
+            \draw[box] (.13,-1.36) rectangle (1.57,-2.50);
+            \node[font=\fontsize{9bp}{10bp}\selectfont] at (.85,-1.93) {\content};
+          \end{scope}}
+      \end{scope}
       \fwoverview{7.85}{当前研究存在的不足}
         {支持路径\\易遗漏}{图文语义\\难对齐}{规则条件\\难判别}{观测误差\\难归属}
       \fwright{-1.32}
@@ -108,9 +119,9 @@
       \node[bridge,anchor=west] at (8.18,-7.87) {共享事故知识图谱};
       \begin{scope}[shift={(0,-8.20)}]
         \fwmodule{二}{framepeach}{图文\\语义\\难对齐}
-          {基于异构表征对齐与去噪的交通事故问答方法}
+          {基于异构表征去噪与对齐的交通事故问答方法}
           {融合事故子图与问答文本，判别候选答案}
-        \fwmethod{1.23}{子图节点的语义增强}
+        \fwmethod{1.23}{事故子图的语义增强策略}
           {节点遮盖\\图卷积传播}{按节点度排序\\选择性状态更新}{\fwthen}
           {从图邻域学习节点语义}
         \fwmethod{7.85}{图文表征去噪、对齐与融合}
