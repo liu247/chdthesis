@@ -1,0 +1,73 @@
+\begingroup
+\definecolor{leaf}{HTML}{78BC42}
+\definecolor{sun}{HTML}{F3BD4B}
+\definecolor{sea}{HTML}{36B1C3}
+\definecolor{ink}{HTML}{224F87}
+\definecolor{sky}{HTML}{DCEFFC}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{10.5}\selectfont,
+ panel/.style={rounded corners=6pt,dash pattern=on 5pt off 2.5pt,line width=1.1pt},
+ card/.style={rounded corners=3pt,draw=black!70,line width=.55pt,fill=white,align=center,inner sep=2pt},
+ head/.style={font=\sffamily\bfseries\fontsize{11}{13}\selectfont},
+ arrow/.style={line width=.85pt,-{Stealth[length=4.5pt,width=4pt]}},
+ glyph/.style={draw=ink,line width=1.1pt,line cap=round,line join=round}]
+\draw[panel,draw=leaf,fill=leaf!12] (0,0) rectangle (3.9,5.5);
+\draw[panel,draw=sun,fill=sun!10] (4.08,0) rectangle (12.06,5.5);
+\draw[panel,draw=sea,fill=sea!7] (12.24,0) rectangle (17.92,5.5);
+\node[head] at (1.95,5.87) {(a) 事故记录整理};
+\node[head] at (8.07,5.87) {(b) 实体和关系提取};
+\node[head] at (15.08,5.87) {(c) 消歧与三元组构建};
+% Record sources
+\draw[card,fill=leaf!9] (.25,3.85) rectangle (3.65,5.18);
+\begin{scope}[glyph]
+\draw (.69,4.51) rectangle (1.45,4.99);
+\draw (.69,4.83)--(1.45,4.83) (.69,4.67)--(1.45,4.67) (.96,4.51)--(.96,4.99);
+\draw (2.56,4.48)--(2.56,5.05)--(2.99,5.05)--(3.14,4.90)--(3.14,4.48)--cycle;
+\draw (2.99,5.05)--(2.99,4.9)--(3.14,4.9) (2.68,4.78)--(3.02,4.78) (2.68,4.63)--(2.94,4.63);
+\end{scope}
+\node at (1.07,4.14) {结构化字段};
+\node at (2.85,4.14) {事故描述};
+\draw[arrow] (1.95,3.85)--(1.95,3.03);
+\node[anchor=east] at (1.92,3.44) {记录筛选};
+\foreach \s in {.16,.08,0}{
+\draw[fill=white,draw=black!70,shift={(\s,\s)}] (.22,.98) rectangle (3.51,2.82);}
+\node at (1.865,2.51) {\bfseries US-Accidents};
+\draw[black!55] (.22,2.25)--(3.51,2.25);
+\node[align=left] at (1.865,1.63) {城市\quad Providence\\[3pt]描述\quad 左车道阻断};
+\node at (1.95,.48) {\bfseries 交通事故记录};
+% Four parallel paths
+\draw[line width=.85pt] (3.51,1.9)--(4.37,1.9) (4.37,.8)--(4.37,4.7);
+\foreach \y/\name/\category/\example in {
+4.7/地点字段映射/地理位置/城市、县、街道,
+3.4/环境字段映射/环境与时段/天气、昼夜、时段,
+2.1/道路信息匹配/公路与方向/公路编号、通行方向,
+.8/阻断描述匹配/局部阻断事件/受影响部位、阻断状态}{
+\draw[card,fill=sun!6] (4.69,\y-.51) rectangle (7.53,\y+.51);
+\node at (6.46,\y) {\bfseries \name};
+\node[card,draw=ink!60,fill=sky,minimum width=3.37cm,minimum height=1.02cm] at (9.63,\y) {\bfseries \category\\[2pt]\example};
+\draw[arrow] (4.37,\y)--(4.69,\y);
+\draw[arrow] (7.53,\y)--(7.94,\y);
+\draw[line width=.85pt] (11.32,\y)--(11.72,\y);}
+\draw[line width=.85pt] (11.72,.8)--(11.72,4.7);
+\draw[arrow] (11.72,4.7)--(12.59,4.7);
+\begin{scope}[glyph]
+\draw[fill=ink] (5.12,4.39)--(4.92,4.70) arc (210:-30:.23)--cycle;
+\fill[white] (5.12,4.82) circle (.083);
+\draw[orange!90!black] (5.12,3.4) circle (.14);
+\foreach \a in {0,45,...,315} \draw[orange!90!black] (5.12,3.4)++(\a:.22)--++(\a:.08);
+\fill[ink] (4.81,1.85)--(4.98,2.36)--(5.26,2.36)--(5.43,1.85)--cycle;
+\draw[white,dashed] (5.12,1.85)--(5.12,2.36);
+\draw[red!72!black] (4.82,.75) rectangle (5.42,.96) (4.92,.75)--(4.92,.56) (5.32,.75)--(5.32,.56);
+\foreach \x in {4.84,5.04,5.24} \draw[red!72!black] (\x,.76)--++(.14,.19);
+\end{scope}
+% Rule and record output
+\foreach \y/\titletext/\detail in {4.7/语义关系判定/字段含义与文本语境,3.4/实体消歧/类型、范围与规范化名称,2.1/三元组构建/主体、关系、客体}{
+\node[card,fill=sky,minimum width=4.98cm,minimum height=1.02cm] at (15.08,\y) {\bfseries \titletext\\[2pt]\detail};}
+\foreach \y in {4.7,3.4} \draw[arrow] (15.08,\y-.51)--++(0,-.28);
+\draw[arrow] (15.08,1.59)--(15.08,1.03);
+\node[anchor=west] at (15.16,1.32) {合并与去重};
+\foreach \s in {.12,.06,0}
+\draw[card,shift={(\s,\s)}] (12.55,.19) rectangle (17.49,.9);
+\node at (15.02,.54) {\bfseries 交通事故知识图谱};
+\end{tikzpicture}}
+\endgroup
