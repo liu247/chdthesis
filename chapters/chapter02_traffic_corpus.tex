@@ -11,12 +11,12 @@
 \section{交通事故知识语料构建}
 \label{sec:corpus-accident}
 
-为了将分散的事故属性与描述信息组织为可查询的事实，本文以事故实体为核心构建知识图谱，并依据图中的关联路径组织问答样本。本节先介绍事故记录整理、实体关系提取与实体消歧，再说明三元组的构建方式，最后介绍问答样本及其支持路径的组织，并统计语料规模与样本分布。交通事故知识图谱的构建流程如图~\ref{fig:ch2-kg-construction} 所示。
+如图~\ref{fig:ch2-kg-construction} 所示，本文从事故记录的结构化字段和描述文本中提取实体与关系，经实体消歧和三元组构建形成交通事故知识图谱。对于发生在同一城市、同一街道的不同事故，本文通过共享街道节点建立关联，沿图谱中的关系路径确定标准答案与支持证据，再利用 DeepSeek 生成并校验问句，构建一至四跳交通事故问答样本。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
-  \input{figures/chapter02/kg_corpus_flow.tex}
-  \caption{交通事故知识图谱构建流程}
+  \includegraphics[width=\textwidth]{chapter02/2.1.pdf}
+  \caption{交通事故知识语料构建流程}
   \label{fig:ch2-kg-construction}
 \end{figure}
 \FloatBarrier
@@ -148,13 +148,13 @@ m\in\mathcal{M}_i,\ r\in\mathcal{R}_{\mathrm{rel}},\ \delta_r(\alpha_i,m)=1
 
 规则阅读研究将“条款提出了哪些条件”和“当前情境满足哪些条件”作为两个判断。ShARC 通过追问补齐决定规则能否适用的信息，Discern 将规章分解为子句，在子句层面判断已有陈述能否满足相应条件\cite{vqaSharc,vqaDiscern}。对于交通法规语料中的规定，若在建图时删去“遇行人正在通过”等限定，即使视频完整记录了行人的状态，检索所得规则也无法区分应减速接近还是停车让行。
 
-图~\ref{fig:ch4-rule-build} 给出了交通法规三元组语料库的构建过程。实体提示按类别从整理后的条款中收集名称，形成交通实体词表。关系提示结合原条款、词表和人工选取的示例，提取主体、关系与客体，并保留相应的适用条件。提取结果经原文校验与去重后，组成三元组语料库。
+图~\ref{fig:ch2-regulation-triples} 给出了交通法规三元组语料库的构建过程。实体提示按类别从整理后的条款中收集名称，形成交通实体词表。关系提示结合原条款、词表和人工选取的示例，提取主体、关系与客体，并保留相应的适用条件。提取结果经原文校验与去重后，组成三元组语料库。
 
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{figures/chapter02/catk_triple_corpus_zh.png}
+  \includegraphics[width=\textwidth]{chapter02/2.2.pdf}
   \caption{交通法规三元组语料库构建流程}
-  \label{fig:ch4-rule-build}
+  \label{fig:ch2-regulation-triples}
 \end{figure}
 
 \subsection{法规资料整理与实体提取}

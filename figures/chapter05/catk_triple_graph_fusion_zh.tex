@@ -1,0 +1,286 @@
+% !TeX program = xelatex
+% Figure 5.1. Compile with XeLaTeX in figures/chapter05.
+% Only the nine original video stills are raster images. The previous PNG is
+% retained in the project for reference and is not used in this drawing.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{unicode-math}
+\usetikzlibrary{arrows.meta,calc}
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=3.75]{STSong}
+\setmathfont{XITSMath-Regular.otf}
+\setmathfont[range={up/{Latin,latin,num}}]{Times New Roman}
+\setmathfont[range={it/{Latin,latin}->up}]{Times New Roman Italic}
+\setmathfont[range={bfit/{Latin,latin}->up}]{Times New Roman Bold Italic}
+\DeclareMathSizes{12bp}{12bp}{8bp}{6bp}
+\DeclareMathSizes{14bp}{14bp}{10bp}{8bp}
+\newcommand{\dtext}{\rmfamily\bfseries\fontsize{12bp}{14bp}\selectfont}
+\newcommand{\mlabel}{\rmfamily\bfseries\fontsize{14bp}{17bp}\selectfont}
+\newcommand{\mtitle}{\rmfamily\bfseries\fontsize{16bp}{19bp}\selectfont}
+\newcommand{\smalltype}{\rmfamily\fontsize{12bp}{14bp}\selectfont}
+\definecolor{ink}{HTML}{182534}
+\definecolor{stroke}{HTML}{394957}
+\definecolor{dblue}{HTML}{247DA2}
+\definecolor{sea}{HTML}{178A99}
+\definecolor{turq}{HTML}{68C7CF}
+\definecolor{rose}{HTML}{CD5575}
+\definecolor{pink}{HTML}{F09BC2}
+\definecolor{blush}{HTML}{FAD6DA}
+\definecolor{sky}{HTML}{C8E5FA}
+\definecolor{leaf}{HTML}{D4EBB9}
+\definecolor{ice}{HTML}{77B8EA}
+\definecolor{mint}{HTML}{8FC968}
+\definecolor{pine}{HTML}{528F50}
+\definecolor{gold}{HTML}{FFCC49}
+\definecolor{amber}{HTML}{CF8610}
+\definecolor{coral}{HTML}{EA572E}
+\tikzset{
+ panel/.style={line width=1.36bp,dash pattern=on 5bp off 3.1bp,rounded corners=9bp},
+ link/.style={draw=ink,line width=1.72bp,-{Latex[length=7bp,width=6.3bp]}},
+ wire/.style={draw=ink,line width=1.72bp},
+ unit/.style={draw=stroke,line width=1.15bp,rounded corners=5.8bp},
+ module/.style={unit,rounded corners=7bp},
+ options/.style={draw=stroke,line width=1.05bp,rounded corners=7bp,dash pattern=on 4.5bp off 2.3bp},
+ token/.style={draw=stroke,line width=1.02bp,fill=white,rounded corners=2.6bp},
+}
+% Short feature strips for the four encoders.
+\newcommand{\emb}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[token] (-21,-8) rectangle (21,8);
+    \foreach \x/\k in {-18/65,-9/98,0/40,9/85}
+       \fill[#3!\k] (\x,-5.3) rectangle ++(8.1,10.6);
+  \end{scope}}
+% Traffic regulations. Use the same network for the overview and its input.
+\newcommand{\regnet}[4]{%
+ \begin{scope}[shift={(#1,#2)},xscale=#3,yscale=#4]
+   \foreach \a/\b/\c/\d in {-51/-11/-28/0,-51/12/-28/0,-28/0/-5/-15,-28/0/-5/14,-5/-15/20/-2,-5/14/20/-2,20/-2/49/-15,20/-2/49/13}{
+     \draw[draw=stroke,line width=1.04bp,shorten <=4bp,shorten >=4bp,-{Latex[length=4.6bp,width=4.1bp]}] (\a,\b)--(\c,\d);}
+   \foreach \a/\b in {-51/-11,-51/12,-5/-15,-5/14,49/-15,49/13}
+     \node[circle,draw=sea,line width=.95bp,fill=turq!51,minimum size=9.25bp] at (\a,\b) {};
+   \foreach \a/\b in {-28/0,20/-2}
+     \node[circle,draw=sea!75!ink,line width=.98bp,fill=sea,minimum size=10.7bp] at (\a,\b) {};
+ \end{scope}}
+% Vector marks used in the source architecture for fixed and trained layers.
+\newcommand{\snow}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \foreach \a in {0,60,...,300}{
+    \draw[draw=dblue,line width=.95bp,rotate=\a]
+      (0,0)--(0,5.2) (-1.6,2.4)--(0,3.65)--(1.6,2.4);}
+  \end{scope}}
+\newcommand{\flame}[2]{%
+ \begin{scope}[shift={(#1,#2)}]
+  \fill[coral] (0,6) .. controls (-6,5) and (-6,-1) .. (-2,-4)
+    .. controls (-1,-1) and (1,-4) .. (0,-7)
+    .. controls (7,-1) and (6,5) .. (0,6) -- cycle;
+  \fill[gold!55] (0,6) .. controls (-2,5) and (-2,3) .. (0,1)
+    .. controls (2,3) and (2,5) .. (0,6) -- cycle;
+ \end{scope}}
+% A cell is drawn explicitly, including its hatch, to stay sharp at print size.
+\newcommand{\corrCell}[4]{%
+ \begin{scope}[shift={({20*#1},{20*#2})},xscale=#4]
+  \fill[#3!14] (0,0) rectangle (20,20);
+  \foreach \u in {6.66,13.33}{
+    \draw[draw=#3,line width=1.34bp,line cap=butt] (0,\u)--({20-\u},20) (\u,0)--(20,{20-\u});}
+  \draw[draw=#3,line width=1.34bp,line cap=butt] (0,0)--(20,20);
+ \end{scope}}
+\newcommand{\corrGrid}[5]{%
+ \begin{scope}[shift={(#1,#2)}]
+   \fill[white] (0,0) rectangle (80,80);
+   \ifnum#4=1
+      \foreach \a/\b in {0/0,3/0,1/1,3/2,1/3,3/3}{\corrCell{\a}{\b}{#3}{1}}
+   \else
+      \foreach \a/\b in {4/0,1/1,2/1,2/2,3/3}{\corrCell{\a}{\b}{#3}{-1}}
+   \fi
+   \foreach \u in {20,40,60}
+       \draw[draw=stroke,line width=.82bp] (0,\u)--(80,\u) (\u,0)--(\u,80);
+   \draw[draw=stroke,line width=1.08bp] (0,0) rectangle (80,80);
+   \draw[draw=stroke,line width=.91bp,fill=white,rounded corners=2.9bp] (1.5,29) rectangle (78.5,51);
+   \node[text=#3!73!black] at (40,40) {#5};
+   \foreach \j/\word in {0/相,1/关,2/矩,3/阵}\node at (90,{19+14*\j}) {\word};
+ \end{scope}}
+% Bar heights show the two rankings schematically.
+\newcommand{\rankPanel}[4]{%
+ \begin{scope}[shift={(#1,#2)}]
+   \draw[unit,fill=white] (-44,-32) rectangle (44,32);
+   \node at (0,-22) {#3相关知识};
+   \foreach \a/\b/\c in #4{
+     \draw[draw=stroke,line width=.58bp,fill=\c] ({-37+10*\a},13) rectangle ++(7.5,-\b);}
+   \draw[draw=stroke,line width=.94bp,-{Latex[length=4bp,width=3.2bp]}] (-40,13)--(-40,-13);
+   \draw[draw=stroke,line width=.94bp,-{Latex[length=4bp,width=3.2bp]}] (-40,13)--(41,13);
+   \draw[draw=coral!84!black,line width=1.12bp,dash pattern=on 1.9bp off 2.2bp] (-38,-4)--(39,-4);
+   \node at (0,22) {三元组嵌入};
+ \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,inner sep=0pt,outer sep=0pt,text=ink,font=\dtext,
+                   align=center,line cap=round,line join=round]
+ \path[use as bounding box] (0,0) rectangle (877,448.5);
+ \draw[panel,draw=pine,fill=mint!4] (4,23) rectangle (873,98);
+ \draw[panel,draw=amber,fill=gold!8] (4,108) rectangle (342,444);
+ \draw[panel,draw=sea,fill=turq!8] (348,108) rectangle (634,356);
+ \draw[panel,draw=pine,fill=mint!3] (641,108) rectangle (873,444);
+ \node[font=\mtitle] at (438.5,11) {交通法规知识图谱构建};
+ \node[font=\mlabel] at (96,123.5) {问题};
+ \node[font=\mlabel] at (491,123.5) {联合上下文知识检索};
+ \node[font=\mlabel] at (757,123.5) {知识融合与答案预测};
+ \node[font=\mlabel] at (172.5,428) {特征提取};
+
+ % The existing regulation triples are the starting point, as in Chapter 2.
+ \draw[module,fill=leaf] (44,32) rectangle (246,89);
+ \foreach \i in {12,6,0}{
+    \draw[draw=ink,line width=1.04bp,fill=white] ({29+\i},{47-\i}) rectangle ++(32,39);}
+ \foreach \y/\n in {54/24,61/18,68/24,75/14}
+    \draw[draw=stroke,line width=1.02bp] (33,\y)--++(\n,0);
+ \node[font=\mlabel] at (154,60.5) {交通法规\\三元组语料库};
+ \draw[link] (247,60.5)--(326,60.5);
+ \draw[module,fill=gold!34] (327,32) rectangle (551,89);
+ \node[font=\mlabel] at (439,45) {图谱构建};
+ \node at (439,62.2) {主体与客体作为节点};
+ \node at (439,78) {关系作为有向边};
+ \draw[link] (552,60.5)--(631,60.5);
+ \draw[module,fill=white] (632,32) rectangle (851,89);
+ \regnet{696}{60.5}{.92}{1.04}
+ \node[font=\mlabel] at (800,60.5) {法规\\知识图谱};
+
+ % The stack of questions and the two-column choices follow the source figure.
+ \foreach \x/\y/\question in {26/137/事故是否发生在路口？,20/155/有多少辆车涉及事故？,14/173/道路的通行状况如何？}{
+   \draw[draw=ink,line width=1.06bp,fill=white] (\x,\y) rectangle ++(155,53);
+   \node[anchor=west] at (\x+4,\y+10) {问：\question};}
+ \node at (50,201) {（1）阻断};
+ \node at (125,201) {（2）湿滑};
+ \node at (50,217) {（3）拥堵};
+ \node at (125,217) {（4）畅通};
+ \draw[link] (176,166)--(199,166);
+ \draw[module,fill=pink!42] (200,142) rectangle (278,190);
+ \node at (239,167) {问题\\预训练模型};
+ \snow{211}{152}
+ \draw[link] (279,166)--(293.5,166);
+ \emb{315.5}{166}{pink}
+ \node at (315.5,149) {$\symbfit{H}_q$};
+ \draw[link] (337.5,166)--(369,166);
+
+ % The text encoder supplies both retrieval branches, without crossing them.
+ \regnet{94}{251}{1.29}{.95}
+ \node at (94,280) {法规知识图谱};
+ % Shared centreline of the correlation matrices and the intersection block.
+ \begin{scope}[shift={(0,236)}]
+  \draw[link] (167,0)--(199,0);
+  \draw[module,fill=leaf] (200,-24) rectangle (278,24);
+  \node at (239,1) {文本\\预训练模型};
+  \snow{211}{-14}
+  \draw[link] (279,0)--(293.5,0);
+  \emb{315.5}{0}{mint}
+  \node at (315.5,-17) {$\symbfit{G}$};
+  \def\forkArm{32}
+  \draw[wire] (337.5,0)--(352,0) (352,-\forkArm)--(352,\forkArm);
+  \fill[ink] (352,0) circle[radius=2.12bp];
+  \foreach \dy in {-\forkArm,\forkArm}
+    \draw[link] (352,\dy)--(369,\dy);
+ \end{scope}
+
+ % The film strips keep the nine original photographs in their source order.
+ \node[font=\mlabel] at (94,306) {交通视频};
+ \foreach \z/\left/\top in {0/30/326,1/22/338,2/14/350}{
+   \begin{scope}[shift={(\left,\top)}]
+     \fill[ink] (0,0) rectangle (145,48);
+     \foreach \j in {0,1,2}{
+       \pgfmathtruncatemacro{\photo}{3*\z+\j+1}
+       \node[anchor=north west] at ({2+47*\j},5.5)
+         {\scalebox{1}[-1]{\includegraphics[width=46bp,height=37bp]{catk_frames/traffic_\photo.jpg}}};}
+     \foreach \x in {0,...,22}
+       \fill[white] ({2.3+6.15*\x},1.35) rectangle ++(4.5,2.85)
+                    ({2.3+6.15*\x},43.8) rectangle ++(4.5,2.85);
+   \end{scope}}
+ \draw[wire] (175,354)--(184,354) (184,308)--(184,385);
+ \fill[ink] (184,354) circle[radius=2.12bp];
+ \draw[link] (184,308)--(199,308);
+ \draw[module,fill=gold!48] (200,284) rectangle (278,332);
+ \node at (239,309) {场景描述\\生成模型};
+ \snow{209}{291}
+ \draw[link] (279,308)--(293.5,308);
+ \emb{315.5}{308}{gold}
+ \node at (315.5,291) {$\symbfit{H}_c$};
+ \draw[link] (337.5,308)--(369,308);
+ \draw[link] (184,385)--(199,385);
+ \draw[module,fill=sky] (200,361) rectangle (278,409);
+ \node at (239,386) {视频\\预训练模型};
+ \snow{211}{371}
+ \draw[link] (279,385)--(293.5,385);
+ \emb{315.5}{385}{ice}
+
+ % Two similarity matrices and their ranked rules.
+ \corrGrid{370}{144}{rose}{1}{问题检索}
+ \corrGrid{370}{248}{amber}{-1}{场景描述检索}
+ \draw[link] (468,184)--(488,184);
+ \draw[link] (468,288)--(488,288);
+ \rankPanel{533}{176}{问题}{{0/11/pink!70,1/22/pink,2/15/pink!70,3/21/pink,4/10/pink!70,5/19/pink,6/24/pink,7/14/pink!70}}
+ \rankPanel{533}{296}{描述}{{0/23/gold,1/12/gold!64,2/10/gold!64,3/19/gold,4/24/gold,5/13/gold!64,6/22/gold,7/10/gold!64}}
+ \draw[link] (533,208.7)--(533,224);
+ \draw[link] (533,263.3)--(533,248);
+ \draw[unit,fill=leaf] (497,225) rectangle (569,247);
+ \node at (533,236) {交集筛选};
+ \draw[link] (570,236)--(607,236)--(607,332);
+ \emb{607}{341}{mint}
+ \node at (539,341) {前 $k$ 条知识};
+ \draw[link] (607,350)--(607,386);
+ \node at (620,373) {$\symbfit{g}$};
+
+ % Visual and question features meet the pooled knowledge at the right edge.
+ \draw[link] (337.5,385)--(405,385);
+ \emb{368}{413}{pink}
+ \node at (368,431) {$\symbfit{H}_q$};
+ \draw[link] (390,413)--(405,413);
+ \draw[draw=ink,line width=1.15bp,fill=sky] (406,365)--(488,383)--(488,417)--(406,435)--cycle;
+ \node[font=\mlabel] at (448,400) {多模态\\注意力};
+ \flame{416}{376}
+ \draw[link] (488,396)--(507,396);
+ \draw[token] (508,388) rectangle (580,404);
+ \foreach \x/\t in {511/ice,525/pink,539/pink!54,553/ice!53,567/ice}
+    \fill[\t] (\x,391) rectangle ++(10,10);
+ \node at (544,376) {$\symbfit{V}_q$};
+ \node at (544,421) {问题与视频特征};
+ \draw[link] (581,396)--(597,396);
+ \draw[draw=ink,line width=1.26bp,fill=white] (607,396) circle[radius=9bp];
+ \draw[draw=ink,line width=1.85bp] (604.6,391.5)--(604.6,400.5)
+                                   (609.4,391.5)--(609.4,400.5);
+ \draw[link] (616.5,396)--(661,396);
+
+ % Answer prediction retains the revised matching, scoring and selection.
+ \begin{scope}[x=.5bp,y=-.5bp]
+ \draw[options] (1306,298) rectangle (1721,451);
+ \node at (1513.5,319) {候选答案};
+ \foreach \x/\y/\num/\opt in {1414/361/1/阻断,1613/361/2/湿滑,1414/413/3/拥堵,1613/413/4/畅通}{
+   \draw[draw=rose,line width=.86bp,fill=blush!80] (\x-91,\y-21) rectangle (\x+91,\y+21);
+   \node at (\x-2,\y) {（\num）\opt};}
+ % The two branches meet at the same matching operation for all four options.
+ \draw[link] (1414,452)--(1414,493);
+ \draw[unit,fill=blush] (1336,494) rectangle (1492,546);
+ \node at (1414,520) {答案编码};
+ \draw[link] (1414,547)--(1414,588);
+ \draw[draw=ink,line width=1.15bp,fill=blush]
+    (1342,589)--(1486,589)--(1505,649)--(1323,649)--cycle;
+ \node at (1414,619) {答案匹配};
+ % The incoming strip retains the colours of rule, visual and question features.
+ \draw[rounded corners=3.5bp,draw=ink,line width=1.02bp,fill=white]
+    (1324,775) rectangle (1504,809);
+ \foreach \x/\colour in {1333/mint!70,1369/ice!80,1405/pink!73,1468/mint!88}
+    \fill[\colour] (\x,780) rectangle ++(27,24);
+ \node[font=\rmfamily\fontsize{12bp}{14bp}\selectfont] at (1449,792) {$\cdots$};
+ \node at (1414,838) {视频与规则特征};
+ \draw[link] (1414,774)--(1414,738);
+ \draw[unit,fill=sky] (1336,686) rectangle (1492,737);
+ \node at (1414,711.5) {特征融合};
+ \draw[link] (1414,685)--(1414,650);
+ % Schematic, unscaled scores. Select the best-scoring option.
+ \draw[link] (1496,619)--(1550,619);
+ \node at (1639,520) {候选得分};
+ \foreach \x/\h/\tone/\n in {1579/34/ice!72/1,1619/55/ice!72/2,1659/43/ice!72/3,1699/84/mint!78/4}{
+    \draw[draw=stroke,line width=.71bp,fill=\tone] (\x-12,635) rectangle ++(24,-\h);
+    \node[font=\rmfamily\fontsize{12bp}{14bp}\selectfont] at (\x,655) {$s_{\n}$};}
+ \draw[ink,line width=1.05bp] (1559,635)--(1719,635);
+ \draw[link] (1639,675)--(1639,758);
+ \node[font=\rmfamily\fontsize{12bp}{14bp}\selectfont] at (1586,716) {arg\,max};
+ \draw[unit,fill=leaf] (1558,759) rectangle (1720,825);
+ \node at (1639,792) {预测答案};
+ \end{scope}
+\end{tikzpicture}
+\end{document}
