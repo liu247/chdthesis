@@ -1,0 +1,24 @@
+% !TeX root = ../../main.tex
+% Reported values in GROVE_ICASSP2027/main.tex, Table 1 (tab:main).
+\begin{table}[htbp]
+  \centering
+  \caption{Waymo 数据集上不同方法的图像重建性能比较}
+  \label{tab:ch6-render-comparison}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+    \toprule
+    \multirow{2}{*}{方法} & \multicolumn{2}{c}{动态区域} & \multicolumn{2}{c}{整幅图像} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    & PSNR（dB）$\uparrow$ & SSIM$\uparrow$ & PSNR（dB）$\uparrow$ & SSIM$\uparrow$ \\
+    \midrule
+    PVG\cite{chen2026pvg} & 15.51 & 0.128 & 22.38 & 0.661 \\
+    AnySplat\cite{ch6anysplat} & 15.99 & 0.418 & 23.32 & 0.687 \\
+    DA3 + GS Head\cite{ch6da3} & 15.96 & 0.429 & 23.27 & 0.686 \\
+    STORM\cite{ch6storm} & 22.10 & 0.624 & 26.38 & 0.794 \\
+    DGGT\cite{chen2026dggt} & 20.99 & 0.821 & \textbf{27.41} & \textbf{0.846} \\
+    StreetForward\cite{yu2026streetforward} & \underline{24.30} & \underline{0.827} & 27.01 & 0.818 \\
+    \midrule
+    本章方法 & \textbf{24.74} & \textbf{0.834} & \underline{27.18} & \underline{0.823} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

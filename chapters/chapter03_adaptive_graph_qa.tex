@@ -257,7 +257,7 @@ p_i=\sigma\bigl(g_{\bm{\phi}}([\bm{z}_i\Vert\widetilde{\bm{v}}_q])\bigr),\qquad 
 
 \paragraph{参数设置}
 
-实验采用 PyTorch 框架\cite{kgPytorch2019}，模型训练使用显存容量为40 GB的 NVIDIA A100 GPU。最大检索跳数设为4，每跳保留上限 $K=16$。本章方法采用测试集参数比较选取的阈值 $\tau=0.25$，答案预测对比方法的检索阈值为0.35。文本编码器采用冻结的 RoBERTa-large，最大输入长度为96个词元，经过掩码平均池化得到 $1\,024$ 维文本表示。检索器采用128维线性投影，并对投影结果进行 $L_2$ 归一化。图编码模块采用两层残差图卷积，节点表示与问题表示的隐藏维度均为128。Mamba 选择性过滤模块的状态维度设为16，一维卷积核宽度设为4。答案预测模块采用两层全连接网络，输入维度、隐藏维度与输出维度分别为256、128和1，隐藏层采用 SiLU 激活函数。
+本章方法最大检索跳数设为4，每跳保留上限 $K=16$。本章方法采用测试集参数比较选取的阈值 $\tau=0.25$，答案预测对比方法的检索阈值为0.35。文本编码器采用冻结的 RoBERTa-large，最大输入长度为96个词元，经过掩码平均池化得到 $1\,024$ 维文本表示。检索器采用128维线性投影，并对投影结果进行 $L_2$ 归一化。图编码模块采用两层残差图卷积，节点表示与问题表示的隐藏维度均为128。Mamba 选择性过滤模块的状态维度设为16，一维卷积核宽度设为4。答案预测模块采用两层全连接网络，输入维度、隐藏维度与输出维度分别为256、128和1，隐藏层采用 SiLU 激活函数。
 
 对于模型训练，检索器采用二元交叉熵损失与 AdamW 优化器\cite{kgAdamW2019}，学习率和权重衰减均设为 $10^{-3}$，批量大小为 $2\,048$，训练轮数为12，随机种子设为17。图编码、选择性过滤与答案预测模块联合优化，损失函数采用加权二元交叉熵，AdamW 优化器的学习率设为 $3\times10^{-4}$，权重衰减设为 $10^{-4}$，梯度裁剪阈值设为1.0。
 
@@ -314,7 +314,7 @@ p_i=\sigma\bigl(g_{\bm{\phi}}([\bm{z}_i\Vert\widetilde{\bm{v}}_q])\bigr),\qquad 
 
 \begin{figure}[htbp]
   \centering
-  \input{figures/chapter03/budget_sensitivity.tex}
+  \includegraphics[width=\linewidth]{chapter03/3.4.pdf}
   \caption{相关性阈值与每跳保留数量对问答性能的影响}
   \label{fig:ch2-sensitivity}
 \end{figure}
@@ -329,7 +329,7 @@ p_i=\sigma\bigl(g_{\bm{\phi}}([\bm{z}_i\Vert\widetilde{\bm{v}}_q])\bigr),\qquad 
 
 \begin{figure}[htbp]
   \centering
-  \input{figures/chapter03/qualitative_cases.tex}
+  \includegraphics[width=\linewidth]{chapter03/3.5.pdf}
   \caption{不同组件配置下的检索路径与答案预测对比}
   \label{fig:ch2-cases}
 \end{figure}

@@ -1,19 +1,22 @@
 % !TeX root = ../../main.tex
+% Reported values in GROVE_ICASSP2027/main.tex, Table 3 (tab:ablation).
 \begin{table}[htbp]
   \centering
-  \caption{不同观测响应组织方式下的中心修正结果}
+  \caption{观测证据组织方式对图像重建性能的影响}
   \label{tab:ch5-center-render}
+  \fontsize{10.5bp}{13.65bp}\selectfont
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
     \toprule
-    \multirow{2}{*}{中心修正方式} & \multicolumn{2}{c}{动态区域} & \multicolumn{2}{c}{整幅图像} \\
+    \multirow{2}{*}{模型配置} & \multicolumn{2}{c}{动态区域} & \multicolumn{2}{c}{整幅图像} \\
     \cmidrule(lr){2-3}\cmidrule(l){4-5}
     & PSNR（dB）$\uparrow$ & SSIM$\uparrow$ & PSNR（dB）$\uparrow$ & SSIM$\uparrow$ \\
     \midrule
-    冻结主干 & 21.85 & 0.649 & 26.10 & 0.829 \\
-    全局步长 & 22.23 & 0.674 & 26.45 & 0.841 \\
-    跨观测池化 & 22.53 & 0.693 & 26.67 & 0.847 \\
-    打乱条件特征 & 22.52 & 0.693 & 26.66 & 0.847 \\
-    保留观测配对 & \textbf{22.54} & \textbf{0.694} & \textbf{26.68} & \textbf{0.848} \\
+    冻结主干 & 24.30 & 0.827 & 27.01 & 0.818 \\
+    仅学习全局步长 & 24.33 & 0.827 & 27.05 & 0.819 \\
+    跨帧平均观测特征 & \underline{24.53} & \underline{0.831} & \underline{27.11} & \underline{0.820} \\
+    打乱观测特征与响应的配对 & 24.42 & 0.824 & 26.66 & 0.815 \\
+    \midrule
+    本章方法 & \textbf{24.74} & \textbf{0.834} & \textbf{27.18} & \textbf{0.823} \\
     \bottomrule
   \end{tabular*}
 \end{table}%

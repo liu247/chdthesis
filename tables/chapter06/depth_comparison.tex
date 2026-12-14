@@ -1,0 +1,26 @@
+% !TeX root = ../../main.tex
+% Reported values in GROVE_ICASSP2027/main.tex, Table 2 (tab:depth).
+\begin{table}[htbp]
+  \centering
+  \caption{Waymo 数据集上不同方法的稀疏激光雷达深度误差比较}
+  \label{tab:ch6-depth-comparison}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+    \toprule
+    \multirow{2}{*}{方法} & \multicolumn{3}{c}{深度 RMSE（m）$\downarrow$} \\
+    \cmidrule(l){2-4}
+    & 静态区域 & 动态区域 & 全场景 \\
+    \midrule
+    VGGT\cite{ch5vggt} & 3.84 & 6.36 & 4.07 \\
+    $\pi^3$\cite{ch6pi3} & 5.46 & 7.93 & 5.61 \\
+    DA3\cite{ch6da3} & 11.25 & 12.20 & 11.66 \\
+    PVG\cite{chen2026pvg} & -- & 15.91 & 13.01 \\
+    STORM\cite{ch6storm} & -- & 7.50 & 5.48 \\
+    AnySplat\cite{ch6anysplat} & 9.83 & 10.45 & 10.31 \\
+    DGGT\cite{chen2026dggt} & 3.47 & 6.37 & 4.08 \\
+    StreetForward\cite{yu2026streetforward} & \underline{3.09} & \underline{3.45} & \underline{3.14} \\
+    \midrule
+    本章方法 & \textbf{3.01} & \textbf{3.28} & \textbf{3.09} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%

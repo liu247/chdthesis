@@ -161,16 +161,7 @@
 
 对于连续行车图像，前馈模型还需估计物体相对于道路背景的运动。DGGT 在未给定相机位姿的情况下联合估计相机参数与逐帧高斯表示，以运动和生命周期描述基元的位置及可见性变化\cite{chen2026dggt}。StreetForward 通过带时间掩码的注意力汇集时序图像特征，将预测的场景渲染至不同时刻，利用跨帧观测约束场景几何与基元运动\cite{yu2026streetforward}。
 
-然而，来自不同帧的观测对同一处表面的约束并不相同。以图~\ref{fig:ch1-dynamic}（a）所示的单相机时间插值为例，为还原中间时刻的道路场景，需同时利用车辆驶过前后的图像。图~\ref{fig:ch1-dynamic}（b）中，前一时刻路缘被车身遮挡，此处的观测主要反映车身表面，直到车辆驶过，后一帧才记录下路缘的形状和颜色。若将源帧与高斯基元分别表示为两类节点，图~\ref{fig:ch1-dynamic}（c）中连接两类节点的边便可表示各基元在不同帧中的可见情况。对于同一图像区域，前一帧的观测约束了车身轮廓，后一帧的观测才为恢复路缘提供了直接依据。
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\textwidth]{chapter01/1.5.pdf}
-  \caption{单相机时间插值与高斯基元的跨帧观测示意图}
-  \label{fig:ch1-dynamic}
-\end{figure}
-
-现有场景图方法通过物体身份和时序位姿建立了同一车辆在不同帧间的联系。然而，在车身与路面的交界处，多个高斯基元共同决定一个像素的颜色，各基元对成像的贡献随遮挡关系而变。基元的位置偏移与不透明度偏差又可能引起相近的颜色变化。因此，仅凭物体层面的对应关系，仍难以从局部成像误差中辨明应修正哪个基元，以及偏差源于基元的位置还是不透明度。
+上述方法通过估计车辆位姿或高斯基元的运动轨迹，建立了不同帧之间的空间对应关系。然而，在车身与路缘的交界处，前后景基元对同一像素的颜色贡献随遮挡程度而变化。由于基元的位置偏移与不透明度偏差可能引起相近的颜色变化，仅凭跨帧对应关系仍难以确定哪些基元需要修正，以及应调整其位置还是不透明度。
 
 \FloatBarrier
 
@@ -208,7 +199,7 @@
 
 \begin{figure}[p]
   \centering
-  \includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{chapter01/1.6.pdf}
+  \includegraphics[width=\textwidth,height=0.93\textheight,keepaspectratio]{chapter01/1.5.pdf}
   \caption{研究内容整体框架图}
   \label{fig:ch1-framework}
 \end{figure}
@@ -233,7 +224,7 @@
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{chapter01/1.7.pdf}
+  \includegraphics[width=0.90\textwidth]{chapter01/1.6.pdf}
   \caption{论文章节安排图}
   \label{fig:ch1-chapters}
 \end{figure}
