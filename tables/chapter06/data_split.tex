@@ -1,0 +1,18 @@
+% !TeX root = ../../main.tex
+\begin{table}[htbp]
+  \centering
+  \caption{Waymo 时间插值实验的场景划分与查询图像数量}
+  \label{tab:ch6-data-split}
+  \fontsize{10.5bp}{13.65bp}\selectfont
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+    \toprule
+    \multirow{2}{*}{实验内容} & \multicolumn{2}{c}{场景数} &
+      \multicolumn{2}{c}{每个评测场景的帧数} & \multirow{2}{*}{查询图像总数} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    & 训练 & 评测 & 源帧 & 查询帧 & \\
+    \midrule
+    高斯中心修正 & 8 & 4 & 8 & 2 & 8 \\
+    静态高斯不透明度修正 & 798 & 202 & 4 & 11 & 2\,222 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}%
