@@ -80,7 +80,7 @@
        \bigl(\bm{\mu}_i(t_s)-\bm{o}_s\bigr)\right),
   \label{eq:ch5-projection}
 \end{equation}
-其中，$\bm{R}_s^{\top}(\bm{\mu}_i(t_s)-\bm{o}_s)$ 为基元中心的相机坐标。该坐标经内参矩阵 $\bm{K}_s$ 变换后得到齐次图像坐标 $[\tilde x,\tilde y,\tilde z]^{\top}$，再经透视除法 $\pi$ 得到像素坐标 $\bm{p}_{i,s}=[\tilde x/\tilde z,\tilde y/\tilde z]^{\top}$。
+其中，$\bm{R}_s^{\top}(\bm{\mu}_i(t_s)-\bm{o}_s)$ 为基元中心的相机坐标。该坐标经内参矩阵 $\bm{K}_s$ 变换后得到齐次图像坐标 $[\tilde x,\tilde y,\tilde z]^{\top}$，再经透视除法 $\pi$ 得到像素坐标 $\bm{p}_{i,s}$。
 
 如图~\ref{fig:ch6-gaussian-projection}（b）所示，一个高斯面元的投影可覆盖多个像素，图中的十字标记表示像素中心。为确定面元对各像素的颜色贡献，渲染器计算穿过像素中心 $\bm{p}=[x,y]^{\top}$ 的相机射线与面元所在平面的交点，再将交点的局部坐标 $(u,v)$ 代入二维高斯函数。所得函数值与基元自身的不透明度共同决定该像素处的有效不透明度 $w_{i,s}(\bm{p})$。
 
@@ -110,74 +110,74 @@
   \mathcal{L}_{s,y}=\eta M\bigl(D_y(\bm{E}_s)\bigr),
   \label{eq:ch5-source-loss}
 \end{equation}
-其中，$M(\cdot)$ 表示对各有效像素的三个颜色通道取平方均值，$D_x(\cdot)$ 和 $D_y(\cdot)$ 分别为水平和竖直差分算子，$\eta$ 为两项差分误差的权重。
+其中，$M(\cdot)$ 表示对输入张量的全部元素取平方均值。$D_x(\cdot)$ 和 $D_y(\cdot)$ 分别为水平和竖直差分算子，二者采用相同的像素间隔。$\eta$ 为每项差分误差的权重。
 
 \subsection{高斯基元的位置响应建模}
 
 同一基元的空间位移在不同视角下对应的像素位移往往不同。为使各帧观测给出的修正方向具有可比性，本文以基元 $i$ 的来源帧 $o_i$ 为参照，计算各源帧渲染误差对同一局部位移的响应。
 
 \paragraph{高斯中心的局部位移表示}
-在透视投影下，基元深度越大，其投影移动一个像素所需的横向位移越大。因此，本文将参考中心 $\bm{\mu}_i$ 在来源相机下的深度固定为 $z_i$，以其在来源图像上的水平和竖直像素位移表示局部位移 $\bm{d}_i=[d_{i,u},d_{i,v}]^{\top}$。
+在透视投影下，基元的深度越大，其投影移动一个像素所需的横向位移就越大。本文固定参考中心 $\bm{\mu}_i$ 在来源相机坐标系下的深度 $z_i$，将其在来源帧中的水平和竖直像素位移记为 $\bm{d}_i=[d_{i,u},d_{i,v}]^{\top}$。
 
-由式~\eqref{eq:ch5-projection} 可知，给定深度 $z_i$，像素 $[x,y]^{\top}$ 对应的三维点在相机坐标系中的位置为 $z_i\bm{K}_{o_i}^{-1}[x,y,1]^{\top}$。分别将 $x$ 和 $y$ 增加一个像素，便可求得两个方向上的三维位移。本文将这两个位移向量旋转至世界坐标系，组成矩阵 $\bm{B}_i$。局部位移与参考中心的关系为：
+设投影点的齐次像素坐标由 $[x,y,1]^{\top}$ 变为 $[x+d_{i,u},y+d_{i,v},1]^{\top}$。根据式~\eqref{eq:ch5-projection}，将两点按同一深度 $z_i$ 反投影至世界坐标系并相减，可得参考中心的空间位移：
 \begin{equation}
-  \bm{B}_i=z_i\bm{R}_{o_i}\bigl(\bm{K}_{o_i}^{-1}\bigr)_{:,1:2},
-  \qquad
-  \bm{\mu}^{\mathrm{ref}}_i(\bm{d}_i)=\bm{\mu}_i+\bm{B}_i\bm{d}_i,
+  \bm{\mu}^{\mathrm{ref}}_i(\bm{d}_i)-\bm{\mu}_i
+    =\bm{B}_i\bm{d}_i
+    =z_i\bm{R}_{o_i}\bm{K}_{o_i}^{-1}[d_{i,u},d_{i,v},0]^{\top},
   \label{eq:ch5-basis}
 \end{equation}
-其中，$(\bm{K}_{o_i}^{-1})_{:,1:2}$ 表示 $\bm{K}_{o_i}^{-1}$ 的前两列，$\bm{B}_i\bm{d}_i$ 为参考中心在世界坐标系中的位移。对于来源帧无法确定、深度无效或不透明度过低的基元，本文将 $\bm{B}_i$ 置零。
+其中，$\bm{\mu}^{\mathrm{ref}}_i(\bm{d}_i)$ 为移动后的参考中心，$\bm{B}_i\in\mathbb{R}^{3\times2}$ 将来源帧中的像素位移映射为世界坐标系中的空间位移。对于来源帧不明、深度无效或不透明度过低的基元，本文将 $\bm{B}_i$ 置零。
 
 \paragraph{基于渲染误差的位置响应表示}
-将位移后的参考中心 $\bm{\mu}^{\mathrm{ref}}_i(\bm{d}_i)$ 代入式~\eqref{eq:ch5-motion}，可得到基元 $i$ 在各源帧采集时刻的位置。本文在所有基元的初始位置处，分别计算式~\eqref{eq:ch5-source-loss} 中三项误差对 $\bm{d}_i$ 的梯度。第 $s$ 帧对基元 $i$ 的第 $k$ 类位置响应定义为：
+设场景中共有 $N$ 个高斯基元，将各基元的局部位移依次排列为 $\bm{d}=[\bm{d}_1^{\top},\ldots,\bm{d}_N^{\top}]^{\top}$。将移动后的参考中心 $\bm{\mu}^{\mathrm{ref}}_i(\bm{d}_i)$ 代入式~\eqref{eq:ch5-motion} 后，各帧的渲染颜色随 $\bm{d}$ 变化。本文在初始位置处计算第 $s$ 帧的第 $k$ 类误差对 $\bm{d}_i$ 的梯度，得到该帧对基元 $i$ 的位置响应：
 \begin{equation}
   \bm{r}_{i,s,k}
-  =\left.\nabla_{\bm{d}_i}\mathcal{L}_{s,k}\right|_{\bm{d}_1=\cdots=\bm{d}_N=\mathbf{0}},
+  =\left.\nabla_{\bm{d}_i}\mathcal{L}_{s,k}(\bm{d})\right|_{\bm{d}=\mathbf{0}},
   \qquad k\in\{0,x,y\},
   \label{eq:ch5-response}
 \end{equation}
-其中，$N$ 为高斯基元总数，$k=0,x,y$ 分别对应颜色、水平差分和竖直差分误差。$\bm{r}_{i,s,k}\in\mathbb{R}^{2}$ 的两个分量分别为该项误差随水平和竖直位移的变化率，负梯度方向即为该帧观测所支持的修正方向。
+其中，$k=0,x,y$ 分别对应颜色、水平差分和竖直差分误差。$\bm{r}_{i,s,k}\in\mathbb{R}^{2}$ 的两个分量分别表示该项误差随水平和竖直位移的变化率。当响应非零时，沿其反方向移动基元 $i$ 可在局部减小该项误差。
 
-以颜色误差为例，设 $\Omega_s$ 为第 $s$ 帧的有效像素集合，$\bm{e}_s(\bm{p})\in\mathbb{R}^{3}$ 为残差张量 $\bm{E}_s$ 在像素 $\bm{p}$ 处的颜色残差向量。根据链式法则，相应的位置响应可展开为：
+以颜色误差为例，设 $\Omega_s$ 为第 $s$ 帧的全部像素集合，$\bm{e}_s(\bm{p})\in\mathbb{R}^{3}$ 为初始场景在像素 $\bm{p}$ 处的颜色残差向量。根据链式法则，相应的位置响应可展开为：
 \begin{equation}
   \bm{r}_{i,s,0}=\frac{2}{3|\Omega_s|}
     \sum_{\bm{p}\in\Omega_s}\bm{J}_{i,s}(\bm{p})^{\top}\bm{e}_s(\bm{p}),
   \qquad
   \bm{J}_{i,s}(\bm{p})=
-    \left.\frac{\partial\hat{\bm{c}}_s(\bm{p})}{\partial\bm{d}_i}
-    \right|_{\bm{d}_1=\cdots=\bm{d}_N=\mathbf{0}},
+    \left.\frac{\partial\hat{\bm{c}}_s(\bm{p},\bm{d})}{\partial\bm{d}_i}
+    \right|_{\bm{d}=\mathbf{0}},
   \label{eq:ch5-chain}
 \end{equation}
-其中，$\bm{J}_{i,s}(\bm{p})\in\mathbb{R}^{3\times2}$ 为像素颜色对基元局部位移的雅可比矩阵。其两列分别表示沿水平和竖直方向移动基元时，三个颜色通道的变化率。
+其中，$\hat{\bm{c}}_s(\bm{p},\bm{d})$ 为各基元发生位移后像素 $\bm{p}$ 处的渲染颜色，$\bm{J}_{i,s}(\bm{p})\in\mathbb{R}^{3\times2}$ 为该颜色对基元 $i$ 的局部位移的雅可比矩阵。
 
 受投影面积和可见程度的影响，不同基元的响应幅值差异较大。为保留同一基元在不同帧中的响应强弱差异，本文采用该基元全部响应的均方根进行归一化：
 \begin{equation}
   \rho_i=\left(\frac{1}{3V}\sum_{s=1}^{V}\sum_{k\in\{0,x,y\}}
                \lVert\bm{r}_{i,s,k}\rVert_2^2\right)^{1/2},\qquad
   \tilde{\bm{r}}_{i,s,k}
-  =\operatorname{clip}\!\left(\frac{\bm{r}_{i,s,k}}{\rho_i+\epsilon},-\tau,\tau\right),
+  =\operatorname{clip}\!\left(\frac{\bm{r}_{i,s,k}}{\rho_i+\epsilon_{\mathrm{rms}}},-\tau,\tau\right),
   \label{eq:ch5-norm}
 \end{equation}
-其中，$\rho_i$ 为 $3V$ 个响应向量模长的均方根。本文分别依据静态和动态基元组内非零 $\rho_i$ 的中位数确定稳定项 $\epsilon$。$\operatorname{clip}$ 将响应的各分量限制在 $[-\tau,\tau]$ 内，$\tau$ 为截断阈值。
+其中，$\rho_i$ 为 $3V$ 个响应向量模长的均方根。静态组和动态组的稳定项 $\epsilon_{\mathrm{rms}}>0$ 分别由组内非零 $\rho_i$ 的中位数确定。$\operatorname{clip}$ 将各分量限制在 $[-\tau,\tau]$ 内，$\tau$ 为截断阈值。
 
 \subsection{观测邻域构建与边特征表示}
 
-观测证据图包含源帧观测和高斯基元两类节点。当第 $s$ 帧对基元 $i$ 的三类归一化响应中至少有一类非零时，本文从该帧的观测节点向对应的高斯节点建立一条有向边。与基元 $i$ 相连的源帧构成其观测邻域：
+观测证据图包含源帧观测和高斯基元两类节点。若第 $s$ 帧对基元 $i$ 的三类归一化响应中至少有一类非零，本文便从该帧的观测节点向基元 $i$ 建立一条有向边。基元 $i$ 的观测邻域为：
 \begin{equation}
   \mathcal{N}_i=
-    \left\{s\ \middle|\ \sum_{k\in\{0,x,y\}}
+    \left\{s\in\{1,\ldots,V\}\ \middle|\ \sum_{k\in\{0,x,y\}}
                           \lVert\tilde{\bm{r}}_{i,s,k}\rVert_2>0\right\}.
   \label{eq:ch5-neighbor}
 \end{equation}
 
-为衡量同一基元在不同帧中的响应方向是否一致，本文将各帧的第 $k$ 类归一化响应相加，得到向量 $\bm{h}_{i,k}$，并计算单帧响应与该向量的余弦相似度：
+对于同一基元，各帧观测所支持的修正方向可能不同。本文以各帧同类响应的合向量 $\bm{h}_{i,k}$ 为参照，采用带稳定项的余弦相似度计算单帧响应与合向量的方向一致性系数：
 \begin{equation}
   \bm{h}_{i,k}=\sum_{s=1}^{V}\tilde{\bm{r}}_{i,s,k},\qquad
   g_{i,s,k}=\frac{\tilde{\bm{r}}_{i,s,k}^{\top}\bm{h}_{i,k}}
-   {\lVert\tilde{\bm{r}}_{i,s,k}\rVert_2\lVert\bm{h}_{i,k}\rVert_2+\varepsilon},
+   {\lVert\tilde{\bm{r}}_{i,s,k}\rVert_2\lVert\bm{h}_{i,k}\rVert_2+\epsilon_{\mathrm{cos}}},
   \label{eq:ch5-agree}
 \end{equation}
-其中，$g_{i,s,k}$ 为第 $s$ 帧的方向一致性系数，$\varepsilon$ 为避免分母为零而引入的正常数。
+其中，$\epsilon_{\mathrm{cos}}>0$ 为稳定项。当单帧响应或合向量为零时，$g_{i,s,k}$ 取零。
 
 本文提取每类响应的水平分量、竖直分量、对数幅值 $\log(1+\lVert\tilde{\bm{r}}_{i,s,k}\rVert_2)$ 和方向一致性系数，再将这些特征与来源帧标记、相对时间差 $(t_s-t_{o_i})/(t_V-t_1)$ 及基元的动静类别拼接，得到边特征 $\bm{x}_{i,s}$。其中，来源帧标记表示当前观测是否来自生成基元 $i$ 的源帧。
 
@@ -205,20 +205,20 @@
                a_{i,s,k}\,\tilde{\bm{r}}_{i,s,k},
   \label{eq:ch5-routing}
 \end{equation}
-其中，$a_{i,s,k}\in(0,2)$ 为第 $k$ 类响应的权重，调节响应幅值并保留其方向。本文将邻域内的加权响应之和除以源帧总数 $V$，未与基元 $i$ 相连的源帧按零响应计入。
+其中，$a_{i,s,k}\in(0,2)$ 为边权向量中对应第 $k$ 类响应的分量。本文在全部 $V$ 帧上计算加权响应的平均值，未与基元 $i$ 相连的源帧按零响应计入。
 
 \subsection{高斯基元的中心位置修正方法}
 
 路由网络确定了各帧观测在同类响应中的权重。为进一步调节三类响应对中心位移的相对影响，本文为每类响应设置步长 $\lambda_k=\sigma(\ell_k)$，其中 $\ell_k$ 为所有基元共享的可学习参数。
 
 \begin{samepage}
-三类响应按步长加权求和后，基元的局部位移与修正后的参考中心分别为：
+根据式~\eqref{eq:ch5-response}，位置响应为误差梯度。本文将三类聚合响应按步长加权求和，取其相反数并逐分量限定位移幅度。基元的局部位移与修正后的参考中心分别为：
 \begin{equation}
   \bm{d}_i=-\tanh\!\left(\sum_{k\in\{0,x,y\}}\lambda_k\bm{u}_{i,k}\right),
   \qquad \bm{\mu}'_i=\bm{\mu}_i+\bm{B}_i\bm{d}_i,
   \label{eq:ch5-update}
 \end{equation}
-其中，$\bm{\mu}'_i$ 为修正后的参考中心。由于位置响应仅反映初始中心附近的误差变化，本文采用 $\tanh$ 函数分别限制水平和竖直方向的位移幅度。对于动态基元，渲染器将 $\bm{\mu}'_i$ 代入式~\eqref{eq:ch5-motion}，保持双向速度和有效时间区间不变。\par
+其中，$\tanh$ 分别作用于水平和竖直位移分量，$\bm{\mu}'_i$ 为修正后的参考中心。对于动态基元，渲染器将 $\bm{\mu}'_i$ 代入式~\eqref{eq:ch5-motion}，保持双向速度和有效时间区间不变。\par
 \end{samepage}
 
 训练时，本文仅利用源帧构建观测证据图，并以相邻源帧之间的实拍图像为监督，学习路由网络的参数和三类响应的步长。设修正后的场景在查询时刻 $t_q$ 的渲染图像为 $\hat{\bm{I}}_q$，其与实拍图像 $\bm{I}_q$ 之间的残差为 $\bm{E}_q=\hat{\bm{I}}_q-\bm{I}_q$，则训练损失为：
@@ -227,19 +227,23 @@
   \frac{\beta}{2}\bigl[M\bigl(D_x(\bm{E}_q)\bigr)+M\bigl(D_y(\bm{E}_q)\bigr)\bigr],
   \label{eq:ch5-train}
 \end{equation}
-其中，$\beta$ 为差分误差的权重。训练过程中，骨干网络的参数和初始场景的位置响应保持不变。
+其中，$\beta$ 为水平与竖直差分误差均值的权重。训练过程中，骨干网络的参数和初始场景的位置响应保持不变。
 
 推理时，路由网络根据新场景的观测证据图预测边权，模型按式~\eqref{eq:ch5-update} 修正各基元的参考中心。不同查询时刻共用同一组修正后的参考中心。渲染器依据式~\eqref{eq:ch5-motion} 确定各基元在查询时刻的位置，并根据相应的相机参数生成查询图像。
 
 \subsection{静态高斯基元的不透明度修正方法}
 
-由式~\eqref{eq:ch5-composite} 可知，前层基元的不透明度既影响自身的颜色权重，也会改变后方基元对像素颜色的贡献。为减小路面等静态区域的明暗偏差，本文在固定基元位置的条件下，利用多帧观测单独修正静态基元的不透明度。
+由式~\eqref{eq:ch5-composite} 可知，前层基元的不透明度既影响自身的颜色权重，也会改变后方基元对像素颜色的贡献。为减小路面等静态区域的明暗偏差，本文固定骨干网络预测的基元位置，单独修正静态基元的不透明度。
 
-在不透明度修正模型中，本文采用参数固定的解码图模块更新图像特征，再由 StreetForward 高斯解码器预测面元的尺度、朝向、颜色系数和初始不透明度。基元的中心位置和运动参数仍由骨干网络给出。
+本文首先从骨干网络输出的静态基元中，选取来源像素位于非天空区域、深度有效且不透明度高于阈值的基元。随后，本文利用参数固定的解码图模块更新图像特征，由 StreetForward 高斯解码器预测面元的尺度、朝向、颜色系数和初始不透明度，并保持基元位置及运动参数不变。
 
-本文仅对来源像素位于非天空区域、深度有效且初始不透明度高于阈值的静态基元进行修正。为确定其有效观测，本文将式~\eqref{eq:ch5-composite} 中基元 $i$ 的颜色权重 $T_{i,s}(\bm{p})w_{i,s}(\bm{p})$ 在各像素上求和，得到该基元对第 $s$ 帧的贡献量 $C_{i,s}$。除来源帧 $o_i$ 外，满足 $C_{i,s}>0$ 的源帧构成有效观测集合 $\mathcal{V}_i$。
+为确定哪些观测可用于修正基元 $i$ 的不透明度，本文将式~\eqref{eq:ch5-composite} 中的颜色权重 $T_{i,s}(\bm{p})w_{i,s}(\bm{p})$ 在整幅图像上求和，得到该基元对第 $s$ 帧的贡献量 $C_{i,s}$。
 
-为同时刻画整体明暗偏差和局部纹理变化，本文采用两种尺度的高斯核分别平滑颜色残差，以两次平滑结果之差构造带通误差。设基元 $i$ 的初始不透明度为 $\alpha_i\in(0,1)$，对应的对数几率为 $\ell_i^\alpha=\log[\alpha_i/(1-\alpha_i)]$。颜色误差和带通误差对 $\ell_i^\alpha$ 的偏导数分别为：
+为刻画局部纹理偏差，本文根据解码后的场景计算颜色残差 $\bm{E}_s$，用两种尺度的高斯核对其进行平滑，以两次平滑结果之差构造带通误差。
+
+设基元 $i$ 的初始不透明度为 $\alpha_i\in(0,1)$，其对数几率为 $\ell_i^\alpha=\log[\alpha_i/(1-\alpha_i)]$。
+
+为确定不透明度变化对渲染结果的影响，本文在初始不透明度处分别计算颜色误差和带通误差对 $\ell_i^\alpha$ 的偏导数：
 \begin{equation}
   g_{i,s}^{\mathrm{c}}=\frac{\partial M(\bm{E}_s)}{\partial \ell_i^{\alpha}},
   \qquad
@@ -248,23 +252,27 @@
 \end{equation}
 其中，$g_{i,s}^{\mathrm{c}}$ 和 $g_{i,s}^{\mathrm{b}}$ 分别为颜色误差和带通误差对应的不透明度响应，$\bm{G}_{\sigma_1}$ 和 $\bm{G}_{\sigma_2}$ 为标准差分别为 $\sigma_1$ 和 $\sigma_2$ 的高斯核，$\sigma_1<\sigma_2$，$*$ 表示卷积。
 
-对于每类响应，本文先在每个训练场景内计算有效观测的响应均方根，再对各场景的计算结果取平均，得到归一化系数。基元对整帧图像的贡献量按 $\log(1+C_{i,s})/\log(1+HW)$ 归一化。两类响应和贡献量经归一化后，与可见标记、相对来源帧的时间差及来源帧标记共同构成观测向量 $\bm{f}_{i,s}$。
+归一化时，凡满足 $C_{i,s}>0$ 的观测均参与统计，包括来源帧的观测。本文在每个训练场景内分别计算两类响应的均方根，再对各场景的结果取平均，得到相应的归一化系数。归一化后的两类响应和贡献量 $\log(1+C_{i,s})/\log(1+HW)$ 与可见标记、相对时间差及来源帧标记共同构成观测向量 $\bm{f}_{i,s}$。
 
-为比较不同帧对同一基元不透明度的约束，本文以来源帧的观测向量 $\bm{f}_{i,o_i}$ 为参照，计算第 $s$ 帧与来源帧的观测向量之差。结合基元在第 $s$ 帧中的投影和时间特征 $\bm{z}_{i,s}$，观测节点传递的消息 $\bm{m}_{i,s}$ 及基元处的聚合结果 $h_i$ 分别为：
+本文以来源帧为参照，定义有效观测集合 \mbox{$\mathcal{V}_i=\{s\mid s\ne o_i,\ C_{i,s}>0\}$}。当 $\mathcal{V}_i$ 非空时，源帧 $s\in\mathcal{V}_i$ 传递的消息与基元 $i$ 的聚合结果分别为：
 \begin{equation}
   \bm{m}_{i,s}=\psi\!\left(\bm{f}_{i,o_i},\,\bm{f}_{i,s}-\bm{f}_{i,o_i},\,\bm{z}_{i,s}\right),
   \qquad
   h_i=u\!\left(\sum_{s\in\mathcal{V}_i} \omega_{i,s}\bm{m}_{i,s}\right),
   \label{eq:ch5-opacity-message}
 \end{equation}
-其中，$\bm{z}_{i,s}$ 包含投影位置对局部位移的导数、投影半径与相对时间等信息。$\psi$ 为共享消息网络。本文对各条消息进行线性评分，在 $\mathcal{V}_i$ 内通过 Softmax 函数得到权重 $\omega_{i,s}$，再由线性函数 $u$ 将加权消息映射为标量。
+其中，$\psi$ 为共享消息网络，$\bm{z}_{i,s}$ 包含投影位置对局部位移的导数、投影半径和相对时间等信息。本文对消息 $\bm{m}_{i,s}$ 进行线性评分，在 $\mathcal{V}_i$ 内用 Softmax 函数计算权重 $\omega_{i,s}$，再由仿射映射 $u$ 将加权消息之和转换为标量 $h_i$。
 
-根据聚合结果 $h_i$，本文对初始对数几率施加有界修正，得到更新后的不透明度：
+本文根据 $h_i$ 修正初始对数几率，得到更新后的不透明度：
 \begin{equation}
-  \alpha'_i=\sigma\!\left(\ell_i^{\alpha}+b\tanh(h_i)\right),
+  \alpha'_i=
+    \begin{cases}
+       \sigma\!\left(\ell_i^{\alpha}+b\tanh(h_i)\right), & \mathcal{V}_i\ne\varnothing,\\
+       \alpha_i, & \mathcal{V}_i=\varnothing,
+    \end{cases}
   \label{eq:ch5-opacity}
 \end{equation}
-其中，$b$ 为根据训练场景标定的对数几率修正上限。若 $\mathcal{V}_i$ 为空，基元保留初始不透明度。训练时，本文采用式~\eqref{eq:ch5-train} 所示的查询图像损失更新消息网络、权重预测层和线性映射的参数。
+其中，$b$ 为根据训练场景标定的对数几率修正上限。训练时，本文采用式~\eqref{eq:ch5-train} 所示的查询图像损失更新消息网络、权重预测层和仿射映射 $u$ 的参数。
 
 % 实验配置备查（不排入正文）：差分间隔 2 像素，稳定项取组内非零中位数的 1% 并设正下限，截断阈值 8，余弦分母稳定项 1e-8。
 % 路由网络 15→24→3，SiLU，输出层零初始化，初始边权 1，步长初值 0.1，含步长共 462 个参数。
